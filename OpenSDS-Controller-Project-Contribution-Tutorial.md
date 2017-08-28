@@ -22,7 +22,7 @@ git remote add upstream https://github.com/opensds/opensds.git
 git fetch upstream
 ```
 
-## Step 3: Develop code locally
+## Step 4: Develop code locally
 
 To avoid inconsistency between multiple branches, we SUGGEST checking out to a new branch:
 ```
@@ -31,7 +31,7 @@ git pull
 ```
 Then you can change the code arbitrarily.
 
-## Step 4: Push the code to the remote repository
+## Step 5: Push the code to the remote repository
 
 After updating the code, you should push the update in the formal way:
 ```
@@ -42,7 +42,7 @@ git commit --amend (Add the concrete description of your commit)
 git push origin new_branch_name
 ```
 
-## Step 5: Pull a request to opensds repository
+## Step 6: Pull a request to opensds repository
 
 In the last step, your need to pull a compare request between your new branch and opensds development branch. After
 finishing the pull request, the travis CI will be automatically set up for building test.
