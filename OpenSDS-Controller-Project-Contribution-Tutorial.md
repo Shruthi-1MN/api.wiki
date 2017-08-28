@@ -14,11 +14,20 @@ If you want to download the code to the local machine, ```git``` is the best way
 git clone https://your_repo_url/opensds.git
 ```
 
+## Step 3: Configure upstream repository
+
+To reduce the conflicts between your remote repo and opensds repo, we SUGGEST you configure opensds as the upstream repo:
+```
+git remote add upstream https://github.com/opensds/opensds.git
+git fetch upstream
+```
+
 ## Step 3: Develop code locally
 
 To avoid inconsistency between multiple branches, we SUGGEST checking out to a new branch:
 ```
-git checkout -b new_branch_name origin/devlopment
+git checkout -b new_branch_name upstream/devlopment
+git pull
 ```
 Then you can change the code arbitrarily.
 
