@@ -37,20 +37,18 @@ These are some initial scopes that illustrate the destination of this project.
 - Capacity Usage (Volume, Share, Pool, Profile)
 - Health Status (Volume, Attachment, Share, ShareAccess, Snapshot, Group, Pool, Replication, Migration, Backup)
 - IOPS, Bandwidth (Volume, Share)
-# 0.0.x Releases (alpha)
-## 0.0.1 (Q4.2017)
-- API Framework Design
-- Controller Framework Design
-- gPRC Message Model Design
-- Volume Resource Management
-- Volume Attachment Resource Management
-- Volume Snapshot Resource Management
-- Sourthbound Interface Design
-- Ceph Driver Design
-## 0.0.2
-- Cinder Driver Design
+# Alpha Release (Q4.2017)
+- API Framework
+- Controller Framework
+- Orchestration Workflow
+- gPRC Messaging
+- Volume Resourse Management
+- Volume Attachment Management
+- Volume Snapshot Management
+- Volume Southbound Drivers (Cinder, Ceph)
+# Beta Release (Q2.2018)
 - Share Resource Management
-- Share Snapshot Resource Management
-- Manila Driver Design
+- Share Snapshot Management
+- Share Southbound Driver (Manila)
 - Object Resource Management
-- Swift Driver Design
+- Object Southbound Driver (Swift)
