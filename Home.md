@@ -2,5 +2,6 @@ Welcome to the opensds wiki! Here are some highlight pages below:
 
 - [OpenSDS Controller Project Roadmap](https://github.com/opensds/opensds/wiki/OpenSDS-Controller-Project-Roadmap)
 - [OpenSDS Controller Project Contribution Tutorial](https://github.com/opensds/opensds/wiki/OpenSDS-Controller-Project-Contribution-Tutorial)
+- [Minutes of Weekly Meeting](https://docs.google.com/document/d/1OKDp7iDw_l_5kGyniqTKtrwRFAZMvItGghsxfrCqr5c/edit#)
 - [OpenSDS Installation with Kubernetes Service Catalog](https://github.com/leonwanghui/opensds-broker/blob/master/INSTALL.md)
 - [Run OpenSDS Service for Testing](https://github.com/opensds/opensds/wiki/How-to-Run-OpenSDS-for-Testing-Work)
