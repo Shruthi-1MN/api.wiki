@@ -77,14 +77,14 @@ OPENSDS_CEPH_DIRVER_CONFIG_DOC
 cd $GOPATH/src/github.com/opensds/opensds
 
 sudo build/out/bin/osdslet
-sudo build/out/bin/osdsock
+sudo build/out/bin/osdsdock
 ```
 Or you can run them in background.
 ```bash
 cd $GOPATH/src/github.com/opensds/opensds
 
 sudo build/out/bin/osdslet -daemon
-sudo build/out/bin/osdsock -daemon
+sudo build/out/bin/osdsdock -daemon
 ```
 
 ### Test the OpenSDS if it is work well by getting the api versions and the ceph storage pools.
