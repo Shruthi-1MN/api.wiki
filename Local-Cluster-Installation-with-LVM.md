@@ -19,24 +19,33 @@ script/cluster/opesds-lvm.sh
 ```
 
 ## Testing
+### Config osdsctl tool.
+```
+sudo cp build/out/bin/osdsctl /usr/local/bin
+
+export OPENSDS_ENDPOINT=http://127.0.0.1:50040
+osdsctl pool list
+```
+
+
 ### Create a default profile firstly.
 ```
-curl -X POST "http://localhost:50040/v1alpha/profiles" -H "Content-Type: application/json" -d '{"name": "default", "description": "default policy", "extra": {}}'
+osdsctl profile create '{"name": "default", "description": "default policy"}'
 ```
 
 ### Create a volume.
 ```
-curl -X POST "http://localhost:50040/v1alpha/block/volumes" -H "Content-Type: application/json" -d '{"name": "test001", "description": "this is a test", "size": 1, "profileId": ""}'
+osdsctl volume create 1 --name=test-001
 ```
 
 ### List all volumes.
 ```
-curl http://localhost:50040/v1alpha/block/volumes| python -m json.tool
+osdsctl volume list
 ```
 
 ### Delete the volume.
 ```
-curl -X DELETE "http://localhost:50040/v1alpha/block/volumes/volume_id" -H "Content-Type: application/json"
+osdsctl volume delete <your_volume_id>
 ```
 
 Hope you could enjoy it, and more suggestions are welcomed!
