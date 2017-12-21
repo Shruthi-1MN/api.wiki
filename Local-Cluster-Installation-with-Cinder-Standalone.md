@@ -1,4 +1,4 @@
-Here is a tutorial guiding users and new contributors to get familiar with [OpenSDS](https://github.com/opensds/opensds) by installing a simple local cluster and manage cinder standalone service. You can also use the ansible script to install automatically, see detail in [OpenSDS Local Cluster Installation through ansible](OpenSDS-Local-Cluster-Installation-through-Ansible.md).
+Here is a tutorial guiding users and new contributors to get familiar with [OpenSDS](https://github.com/opensds/opensds) by installing a simple local cluster and manage cinder standalone service. You can also use the ansible script to install automatically, see detail in [OpenSDS Local Cluster Installation through ansible](https://github.com/opensds/opensds/wiki/OpenSDS-Local-Cluster-Installation-through-Ansible).
 
 ## Prepare
 Before you start, please make sure you have all stuffs below ready:
