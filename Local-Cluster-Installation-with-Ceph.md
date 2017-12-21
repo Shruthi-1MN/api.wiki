@@ -41,12 +41,12 @@ cat > /etc/opensds/opensds.conf << OPENSDS_GLOABL_CONFIG_DOC
 [osdslet]
 api_endpoint = localhost:50040
 graceful = True
-log_file = $OPENSDS_LOG_DIR/osdslet.log
+log_file = /var/log/opensds/osdslet.log
 socket_order = inc
 
 [osdsdock]
 api_endpoint = localhost:50050
-log_file = $OPENSDS_LOG_DIR/osdsdock.log
+log_file = /var/log/opensds/osdsdock.log
 # Specify which backends should be enabled, sample,ceph,cinder,lvm and so on.
 enabled_backends = ceph
 
@@ -54,7 +54,7 @@ enabled_backends = ceph
 name = ceph
 description = Ceph E2E Test
 driver_name = ceph
-config_path = $OPENSDS_CONFIG_DIR/ceph.yaml
+config_path = /etc/opensds/driver/ceph.yaml
 
 [database]
 endpoint = localhost:2379,localhost:2380
