@@ -8,6 +8,7 @@ Welcome to the opensds wiki! Here are some highlight pages below:
 ## Installation and Testing
 - [Local Cluster Installation with LVM](https://github.com/opensds/opensds/wiki/Local-Cluster-Installation-with-LVM)
 - [Local Cluster Installation with Ceph](https://github.com/opensds/opensds/wiki/Local-Cluster-Installation-with-Ceph)
+- [Local Cluster Installation with Cinder Standalone](https://github.com/opensds/opensds/wiki/Local-Cluster-Installation-with-Cinder-Standalone)
 - [OpenSDS Local Cluster Installation through Ansible](https://github.com/opensds/opensds/wiki/OpenSDS-Local-Cluster-Installation-through-Ansible) (Suggested)
 - [OpenSDS Installation with Kubernetes Service Catalog](https://github.com/opensds/nbp/blob/master/service-broker/INSTALL.md)
 - [Run OpenSDS Service for Testing](https://github.com/opensds/opensds/wiki/How-to-Run-OpenSDS-for-Testing-Work)
