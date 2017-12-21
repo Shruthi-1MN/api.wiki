@@ -1,5 +1,5 @@
 ## Requirements
-```
+
 - database : etcd
 
 For easy installation, the download link of etcd binary file is at: https://github.com/coreos/etcd/releases
