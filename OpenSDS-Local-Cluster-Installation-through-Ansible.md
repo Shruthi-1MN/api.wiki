@@ -50,7 +50,7 @@ modify ```group_vars/ceph/all.yml```:
 ```yml
 ceph_origin: repository
 ceph_repository: community
-ceph_stable_release: luminous
+ceph_stable_release: kraken # Change ceph version to 'kraken' as the default version, due to 'luminous' version has some bugs
 public_network: "192.168.3.0/24" # run 'ip -4 address' to check the ip address
 cluster_network: "{{ public_network }}"
 monitor_interface: eth1 # change to your network interface
@@ -68,7 +68,7 @@ osd_scenario: collocated
 ansible all -m ping -i local.hosts
 ```
 
-### Check if the hosts could be reached
+### Run opensds-ansible playbook to start deploy
 ```bash
 ansible-playbook site.yml -i local.hosts
 ```
