@@ -25,16 +25,26 @@ sudo pvcreate $LD
 sudo vgcreate cinder-volumes $LD
 ```
 Install the cinderclient and brick extensions to do local-attaches.
-```
+```shell
 git clone https://github.com/openstack/python-cinderclient
 cd python-cinderclient
+# Tested successfully in this version `ab0185bfc6e8797a35a2274c2a5ee03afb03dd60`
+# git checkout -b ab0185bfc6e8797a35a2274c2a5ee03afb03dd60
 sudo pip install -e .
 
-sudo pip install python-brick-cinderclient-ext
+git clone https://github.com/openstack/python-brick-cinderclient-ext.git
+cd python-brick-cinderclient-ext
+# Tested successfully in this version `a281e67bf9c12521ea5433f86cec913854826a33`
+# git checkout -b a281e67bf9c12521ea5433f86cec913854826a33
+sudo pip install -e .
 ```
 Download source code from cinder repository.
 ```shell
 git clone https://github.com/openstack/cinder
+
+# Tested successfully in this version `7bbc95344d3961d0bf059252723fa40b33d4b3fe`
+# cd cinder
+# git checkout -b 7bbc95344d3961d0bf059252723fa40b33d4b3fe
 ```
 Build cinder conatiner images.
 ```shell
