@@ -43,14 +43,14 @@ OPENSDS_GLOABL_CONFIG_DOC
 
 If you are a lazy one, just like me, you probably want to do this:
 ```
-docker run -it --net=host -v /etc/opensds:/etc/opensds opensdsio/opensds-controller:latest
+docker run -d --net=host -v /etc/opensds:/etc/opensds opensdsio/opensds-controller:latest
 
 docker run -d --net=host -v /etc/opensds:/etc/opensds opensdsio/opensds-dock:latest
 ```
 
 If you are a smart guy, you probably need to configure your service ip and database endpoint:
 ```
-docker run -it --net=host -v /etc/opensds:/etc/opensds opensdsio/opensds-controller:latest /usr/bin/osdslet --api-endpoint=127.0.0.1:50040 --db-endpoint=127.0.0.1:2379,127.0.0.1:2380
+docker run -d --net=host -v /etc/opensds:/etc/opensds opensdsio/opensds-controller:latest /usr/bin/osdslet --api-endpoint=127.0.0.1:50040 --db-endpoint=127.0.0.1:2379,127.0.0.1:2380
 
 docker run -d --net=host -v /etc/opensds:/etc/opensds opensdsio/opensds-dock:latest /usr/bin/osdsdock --api-endpoint=127.0.0.1:50050 --db-endpoint=127.0.0.1:2379,127.0.0.1:2380
 ```
