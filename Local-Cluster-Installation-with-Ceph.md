@@ -6,7 +6,7 @@ This installation document assumes that you use [CEPH](https://github.com/ceph/c
 If you have a clean environment (suggest Ubuntu16.04+), please run the script
 to install all dependencies of this project (except ceph cluster):
 ```
-script/cluster/bootstrap.sh
+curl -s https://raw.githubusercontent.com/opensds/opensds/master/script/cluster/bootstrap.sh | sudo bash
 ```
 
 If everything works well, in the end you will find the output below:
