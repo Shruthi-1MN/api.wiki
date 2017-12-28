@@ -43,13 +43,24 @@ These are some initial scopes that illustrate the destination of this project.
 - Dock Framework
 - Orchestration Workflow
 - gPRC Messaging
+- CLI tool
 - Volume Resourse Management
 - Volume Attachment Management
 - Volume Snapshot Management
 - Volume Southbound Drivers (LVM, Cinder, Ceph)
 # Aruba Release (H1.2018)
-- Share Resource Management
-- Share Snapshot Management
-- Share Southbound Driver (Manila)
-- Object Resource Management
-- Object Southbound Driver (Swift)
+The features list is under discussion:
+- Volume Replication Service (array-based, host-based)
+- Groups (snapshots, replication)
+- Storage Profiles
+- Enumeration
+- Block Storage Drivers (Huawei Dorado, IBM XIV, etc)
+# Bali Release
+The features list is under discussion:
+- Data Migration Service (offline, online)
+- Monitoring
+- S3 Support
+- SB Swordfish
+- Analytics
+- Lifecycle
+- Protection
