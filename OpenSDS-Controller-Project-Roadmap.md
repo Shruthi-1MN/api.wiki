@@ -37,16 +37,17 @@ These are some initial scopes that illustrate the destination of this project.
 - Capacity Usage (Volume, Share, Pool, Profile)
 - Health Status (Volume, Attachment, Share, ShareAccess, Snapshot, Group, Pool, Replication, Migration, Backup)
 - IOPS, Bandwidth (Volume, Share)
-# Alpha Release (Q4.2017)
+# Zealand Release (Q4.2017)
 - API Framework
 - Controller Framework
+- Dock Framework
 - Orchestration Workflow
 - gPRC Messaging
 - Volume Resourse Management
 - Volume Attachment Management
 - Volume Snapshot Management
-- Volume Southbound Drivers (Cinder, Ceph)
-# Beta Release (Q2.2018)
+- Volume Southbound Drivers (LVM, Cinder, Ceph)
+# Aruba Release (H1.2018)
 - Share Resource Management
 - Share Snapshot Management
 - Share Southbound Driver (Manila)
