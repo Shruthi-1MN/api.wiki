@@ -55,4 +55,34 @@ docker run -d --net=host -v /etc/opensds:/etc/opensds opensdsio/opensds-controll
 docker run -d --net=host -v /etc/opensds:/etc/opensds opensdsio/opensds-dock:latest /usr/bin/osdsdock --api-endpoint=127.0.0.1:50050 --db-endpoint=127.0.0.1:2379,127.0.0.1:2380
 ```
 
+## Test
+
+### Download cli tool.
+```
+curl -sSL https://raw.githubusercontent.com/opensds/opensds/master/osdsctl/bin/osdsctl | mv osdsctl /usr/local/bin/
+
+export OPENSDS_ENDPOINT=http://127.0.0.1:50040
+osdsctl pool list
+```
+
+### Create a default profile firstly.
+```
+osdsctl profile create '{"name": "default", "description": "default policy"}'
+```
+
+### Create a volume.
+```
+osdsctl volume create 1 --name=test-001
+```
+
+### List all volumes.
+```
+osdsctl volume list
+```
+
+### Delete the volume.
+```
+osdsctl volume delete <your_volume_id>
+```
+
 After this is done, just enjoy it!
