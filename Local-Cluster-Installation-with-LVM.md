@@ -18,7 +18,7 @@ If there is no error report, you'll have all dependency packages installed.
 ### Run all services in one command!
 Don't be surprised, you could do it in one command:
 ```
-script/cluster/opensds-lvm.sh
+script/devsds/install.sh
 ```
 
 ## Testing
