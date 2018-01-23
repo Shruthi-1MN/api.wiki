@@ -45,4 +45,10 @@ osdsctl volume list
 osdsctl volume delete <your_volume_id>
 ```
 
+## Uninstall the local cluster.
+It's also cool to uninstall the cluster in one command:
+```
+script/devsds/uninstall.sh
+```
+
 Hope you could enjoy it, and more suggestions are welcomed!
