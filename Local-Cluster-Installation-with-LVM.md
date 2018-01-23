@@ -18,7 +18,7 @@ If there is no error report, you'll have all dependency packages installed.
 ### Run all services in one command!
 Don't be surprised, you could do it in one command:
 ```
-script/devsds/install.sh
+cd $GOPATH/src/github.com/opensds/opensds && script/devsds/install.sh
 ```
 
 ## Testing
@@ -48,7 +48,7 @@ osdsctl volume delete <your_volume_id>
 ## Uninstall the local cluster
 It's also cool to uninstall the cluster in one command:
 ```
-script/devsds/uninstall.sh
+cd $GOPATH/src/github.com/opensds/opensds && script/devsds/uninstall.sh
 ```
 
 Hope you could enjoy it, and more suggestions are welcomed!
