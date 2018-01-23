@@ -26,14 +26,7 @@ script/devsds/install.sh
 ```
 sudo cp build/out/bin/osdsctl /usr/local/bin
 
-export OPENSDS_ENDPOINT=http://127.0.0.1:50040
 osdsctl pool list
-```
-
-
-### Create a default profile firstly.
-```
-osdsctl profile create '{"name": "default", "description": "default policy"}'
 ```
 
 ### Create a volume.
