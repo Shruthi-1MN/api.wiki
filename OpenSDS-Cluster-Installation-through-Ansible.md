@@ -37,8 +37,8 @@ ansible --version # Ansible version 2.4.2 or higher is required for ceph; 2.0.0.
 ### Download opensds ansible release code
 ```bash
 wget https://github.com/opensds/opensds/releases/download/v0.1.0/opensds-ansible-v0.1.0-linux-amd64.tar.gz -P /opt/
-tar zxvf /opt/opensds-ansible-v0.1.0-linux-amd64.tar.gz /opt/
-cd /opt/opensds-ansible-v0.1.0-linux-amd64
+cd /opt && tar zxvf /opt/opensds-ansible-v0.1.0-linux-amd64.tar.gz
+cd opensds-ansible-v0.1.0-linux-amd64
 ```
 
 ### Configure opensds cluster variables:
