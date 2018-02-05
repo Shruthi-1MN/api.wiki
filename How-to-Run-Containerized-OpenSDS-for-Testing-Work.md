@@ -1,16 +1,3 @@
-## Requirements
-
-- database : etcd
-
-For easy installation, the download link of etcd binary file is at: https://github.com/coreos/etcd/releases
-
-You can just use the command followed to set up etcd service:
-```shell
-curl -L https://github.com/coreos/etcd/releases/download/v3.2.0/etcd-v3.2.0-linux-amd64.tar.gz -o $HOME/etcd-v3.2.0-linux-amd64.tar.gz
-cd $HOME && tar xzvf etcd-v3.2.0-linux-amd64.tar.gz
-cd etcd-v3.2.0-linux-amd64 && nohup ./etcd &>>etcd.log &
-```
-
 ## Pre-configuration
 Before you start, some configurations are required:
 ```shell
@@ -40,9 +27,17 @@ OPENSDS_GLOABL_CONFIG_DOC
 ```
 
 ## OpenSDS Service Installation
-
-If you are a lazy one, just like me, you probably want to do this:
+If you are a lazy one, just like me, you probably want to do this:(`docker-compose` required)
 ```
+curl -sSL https://raw.githubusercontent.com/opensds/opensds/master/docker-compose.yml
+
+docker-compose up
+```
+
+Or you can do this:
+```
+docker run -d --net=host -v /usr/share/ca-certificates/:/etc/ssl/certs quay.io/coreos/etcd:latest
+
 docker run -d --net=host -v /etc/opensds:/etc/opensds opensdsio/opensds-controller:latest
 
 docker run -d --net=host -v /etc/opensds:/etc/opensds opensdsio/opensds-dock:latest
