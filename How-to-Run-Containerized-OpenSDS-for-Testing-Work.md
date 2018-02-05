@@ -29,7 +29,7 @@ OPENSDS_GLOABL_CONFIG_DOC
 ## OpenSDS Service Installation
 If you are a lazy one, just like me, you probably want to do this:(`docker-compose` required)
 ```
-curl -sSL https://raw.githubusercontent.com/opensds/opensds/master/docker-compose.yml
+wget https://raw.githubusercontent.com/opensds/opensds/master/docker-compose.yml
 
 docker-compose up
 ```
