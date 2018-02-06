@@ -11,7 +11,7 @@ socket_order = inc
 [osdsdock]
 api_endpoint = localhost:50050
 log_file = /var/log/opensds/osdsdock.log
-# Enabled backend types, such as sample, ceph, cinder, etc.
+# Enabled backend types, such as 'sample', 'lvm', 'ceph', 'cinder', etc.
 enabled_backends = sample
 
 [sample]
