@@ -2,6 +2,7 @@
 Before you start, some configurations are required:
 ```shell
 export BackendType="sample" # 'sample' is the default option, currently also support 'lvm'
+
 mkdir -p /etc/opensds && sudo cat > /etc/opensds/opensds.conf <<OPENSDS_GLOABL_CONFIG_DOC
 [osdslet]
 api_endpoint = 0.0.0.0:50040
@@ -20,6 +21,24 @@ name = sample
 description = Sample backend for testing
 driver_name = default
 
+[ceph]
+name = ceph
+description = Ceph Test
+driver_name = ceph
+config_path = /etc/opensds/driver/ceph.yaml
+
+[cinder]
+name = cinder
+description = Cinder Test
+driver_name = cinder
+config_path = /etc/opensds/driver/cinder.yaml
+
+[lvm]
+name = lvm
+description = LVM Test
+driver_name = lvm
+config_path = /etc/opensds/driver/lvm.yaml
+
 [database]
 # Enabled database types, such as etcd, mysql, fake, etc.
 driver = etcd
@@ -36,7 +55,7 @@ tgtBindIp: 0.0.0.0
 pool:
   "vg001":
     diskType: SSD
-    AZ: defaul
+    AZ: default
 OPENSDS_DRIVER_CONFIG_DOC
 ```
 
