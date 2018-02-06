@@ -1,6 +1,7 @@
 ## Pre-configuration
 Before you start, some configurations are required:
 ```shell
+export BackendType="sample" # 'sample' is the default option, currently also support 'lvm'
 mkdir -p /etc/opensds && sudo cat > /etc/opensds/opensds.conf <<OPENSDS_GLOABL_CONFIG_DOC
 [osdslet]
 api_endpoint = 0.0.0.0:50040
@@ -12,7 +13,7 @@ socket_order = inc
 api_endpoint = 0.0.0.0:50050
 log_file = /var/log/opensds/osdsdock.log
 # Enabled backend types, such as 'sample', 'lvm', 'ceph', 'cinder', etc.
-enabled_backends = sample
+enabled_backends = ${BackendType}
 
 [sample]
 name = sample
@@ -24,6 +25,19 @@ driver_name = default
 driver = etcd
 endpoint = 127.0.0.1:2379,127.0.0.1:2380
 OPENSDS_GLOABL_CONFIG_DOC
+```
+If you choose `lvm` as backend, you need to make sure physical volume and volume group existed. Besides, you need to configure lvm driver.
+```
+sudo pvdisplay # Check if physical volume existed
+sudo vgdisplay # Check if volume group existed
+
+mkdir -p /etc/opensds/driver && sudo cat > /etc/opensds/driver/lvm.yaml <<OPENSDS_DRIVER_CONFIG_DOC
+tgtBindIp: 0.0.0.0
+pool:
+  "vg001":
+    diskType: SSD
+    AZ: defaul
+OPENSDS_DRIVER_CONFIG_DOC
 ```
 
 ## OpenSDS Service Installation
