@@ -3,13 +3,13 @@ Before you start, some configurations are required:
 ```shell
 mkdir -p /etc/opensds && sudo cat > /etc/opensds/opensds.conf <<OPENSDS_GLOABL_CONFIG_DOC
 [osdslet]
-api_endpoint = localhost:50040
+api_endpoint = 0.0.0.0:50040
 graceful = True
 log_file = /var/log/opensds/osdslet.log
 socket_order = inc
 
 [osdsdock]
-api_endpoint = localhost:50050
+api_endpoint = 0.0.0.0:50050
 log_file = /var/log/opensds/osdsdock.log
 # Enabled backend types, such as 'sample', 'lvm', 'ceph', 'cinder', etc.
 enabled_backends = sample
@@ -40,14 +40,25 @@ docker run -d --net=host -v /usr/share/ca-certificates/:/etc/ssl/certs quay.io/c
 
 docker run -d --net=host -v /etc/opensds:/etc/opensds opensdsio/opensds-controller:latest
 
-docker run -d --net=host -v /etc/opensds:/etc/opensds opensdsio/opensds-dock:latest
+docker run -d --net=host --privileged=true -v /etc/opensds:/etc/opensds opensdsio/opensds-dock:latest
 ```
 
 If you are a smart guy, you probably need to configure your service ip and database endpoint:
 ```
-docker run -d --net=host -v /etc/opensds:/etc/opensds opensdsio/opensds-controller:latest /usr/bin/osdslet --api-endpoint=127.0.0.1:50040 --db-endpoint=127.0.0.1:2379,127.0.0.1:2380
+export HostIP="your_real_ip"
+docker run -d --net=host -v /usr/share/ca-certificates/:/etc/ssl/certs quay.io/coreos/etcd:latest \
+ -name etcd0 \
+ -advertise-client-urls http://${HostIP}:2379,http://${HostIP}:4001 \
+ -listen-client-urls http://0.0.0.0:2379,http://0.0.0.0:4001 \
+ -initial-advertise-peer-urls http://${HostIP}:2380 \
+ -listen-peer-urls http://0.0.0.0:2380 \
+ -initial-cluster-token etcd-cluster-1 \
+ -initial-cluster etcd0=http://${HostIP}:2380 \
+ -initial-cluster-state new
 
-docker run -d --net=host -v /etc/opensds:/etc/opensds opensdsio/opensds-dock:latest /usr/bin/osdsdock --api-endpoint=127.0.0.1:50050 --db-endpoint=127.0.0.1:2379,127.0.0.1:2380
+docker run -d --net=host -v /etc/opensds:/etc/opensds opensdsio/opensds-controller:latest /usr/bin/osdslet --api-endpoint=0.0.0.0:50040 --db-endpoint=${HostIP}:2379,${HostIP}:2380
+
+docker run -d --net=host --privileged=true -v /etc/opensds:/etc/opensds opensdsio/opensds-dock:latest /usr/bin/osdsdock --api-endpoint=0.0.0.0:50050 --db-endpoint=${HostIP}:2379,${HostIP}:2380
 ```
 
 ## Test
