@@ -14,5 +14,8 @@ Welcome to the opensds wiki! Here are some highlight pages below:
 - [Run Containerized OpenSDS Service for Testing](https://github.com/opensds/opensds/wiki/How-to-Run-Containerized-OpenSDS-for-Testing-Work)
 
 ## Release Planing
-- [How to Run a Release? (only for core contributors)](https://github.com/opensds/opensds/wiki/How-to-Run-a-Release%3F-(only-for-core-contributors))
-- [Release work tracking](https://github.com/opensds/opensds/projects/1?)
+- [How to Run a Release?](https://github.com/opensds/opensds/wiki/How-to-Run-a-Release%3F-(only-for-core-contributors))
+ (only for core contributors)
+- Release Work Tracking
+  - [Aruba](https://github.com/opensds/opensds/projects/2)
+  - [Zealand](https://github.com/opensds/opensds/projects/1)
