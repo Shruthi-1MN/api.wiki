@@ -30,6 +30,11 @@ export OPENSDS_ENDPOINT=http://127.0.0.1:50040
 osdsctl pool list
 ```
 
+### Create default profile.
+```
+osdsctl profile create '{"name": "default", "description": "default policy"}'
+```
+
 ### Create a volume.
 ```
 osdsctl volume create 1 --name=test-001
