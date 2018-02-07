@@ -11,7 +11,7 @@ Welcome to the opensds wiki! Here are some highlight pages below:
 - [Local Cluster Installation with Ceph](https://github.com/opensds/opensds/wiki/Local-Cluster-Installation-with-Ceph)
 - [Local Cluster Installation with Cinder Standalone](https://github.com/opensds/opensds/wiki/Local-Cluster-Installation-with-Cinder-Standalone)
 - [OpenSDS Installation with Kubernetes Service Catalog](https://github.com/opensds/nbp/blob/master/service-broker/INSTALL.md)
-- [Run OpenSDS Service for Testing](https://github.com/opensds/opensds/wiki/How-to-Run-Containerized-OpenSDS-for-Testing-Work)
+- [Run Containerized OpenSDS Service for Testing](https://github.com/opensds/opensds/wiki/How-to-Run-Containerized-OpenSDS-for-Testing-Work)
 
 ## Release Planing
 - [How to Run a Release? (only for core contributors)](https://github.com/opensds/opensds/wiki/How-to-Run-a-Release%3F-(only-for-core-contributors))
