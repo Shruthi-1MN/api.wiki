@@ -1,3 +1,5 @@
+Here is a tutorial guiding users and new contributors to get familiar with [OpenSDS](https://github.com/opensds/opensds) by installing a simple containerized local cluster. You can also use the ansible script to install automatically, see detail in [OpenSDS Local Cluster Installation through ansible](https://github.com/opensds/opensds/blob/master/contrib/ansible/README.md).
+
 ## Pre-configuration
 Before you start, some configurations are required:
 ```shell
