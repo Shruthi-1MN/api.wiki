@@ -5,7 +5,7 @@ Before you start, please make sure you have all stuffs below ready:
 - Ubuntu environment (suggest v16.04+).
 - More than 30GB remaining disk.
 - Make sure have access to the Internet.
-- Some tools (```git```, ```docker```) prepared.
+- Some tools (`git`, `make` and `gcc`) prepared.
 
 ## Step by Step Installation
 ### Bootstrap
@@ -27,6 +27,7 @@ cd $GOPATH/src/github.com/opensds/opensds && script/devsds/install.sh
 sudo cp build/out/bin/osdsctl /usr/local/bin
 
 export OPENSDS_ENDPOINT=http://127.0.0.1:50040
+export OPENSDS_AUTH_STRATEGY=noauth
 osdsctl pool list
 ```
 
