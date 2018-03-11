@@ -1,3 +1,5 @@
+Here is a tutorial guiding users and new contributors to get familiar with [OpenSDS](https://github.com/opensds/opensds) by installing a simple local cluster and manage ceph backend service. You can also use the ansible script to install automatically, see detail in [OpenSDS Local Cluster Installation through ansible](https://github.com/opensds/opensds/blob/master/contrib/ansible/README.md).
+
 This installation document assumes that you use [CEPH](https://github.com/ceph/ceph) as the default driver, and please make sure your ceph cluster deployed.
 
 ## Pre-configuration
