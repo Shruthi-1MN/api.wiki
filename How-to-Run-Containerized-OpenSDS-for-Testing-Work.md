@@ -101,6 +101,7 @@ docker run -d --net=host --privileged=true -v /etc/opensds:/etc/opensds opensdsi
 curl -sSL https://raw.githubusercontent.com/opensds/opensds/master/osdsctl/bin/osdsctl | mv osdsctl /usr/local/bin/
 
 export OPENSDS_ENDPOINT=http://127.0.0.1:50040
+export OPENSDS_AUTH_STRATEGY=noauth
 osdsctl pool list
 ```
 
