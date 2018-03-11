@@ -1,4 +1,4 @@
-Here is a tutorial guiding users and new contributors to get familiar with [OpenSDS](https://github.com/opensds/opensds) by installing a simple local cluster and managing lvm device.
+Here is a tutorial guiding users and new contributors to get familiar with [OpenSDS](https://github.com/opensds/opensds) by installing a simple local cluster and managing lvm device. You can also use the ansible script to install automatically, see detail in [OpenSDS Local Cluster Installation through ansible](https://github.com/opensds/opensds/blob/master/contrib/ansible/README.md).
 
 ## Prepare
 Before you start, please make sure you have all stuffs below ready:
