@@ -92,6 +92,7 @@ sudo build/out/bin/osdsdock -daemon
 sudo cp build/out/bin/osdsctl /usr/local/bin
 
 export OPENSDS_ENDPOINT=http://127.0.0.1:50040
+export OPENSDS_AUTH_STRATEGY=noauth
 osdsctl pool list
 ```
 
