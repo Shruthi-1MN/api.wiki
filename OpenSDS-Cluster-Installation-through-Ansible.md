@@ -28,7 +28,7 @@ ansible --version # Ansible version 2.4.2 or higher is required for ceph; 2.0.0.
 
 ### Download opensds-ansible release file
 ```bash
-export OPENSDS_RELEASE=v0.1.4 # The version MUST be v0.1.4 at least
+export OPENSDS_RELEASE=v0.1.5 # The version MUST be v0.1.5 at least
 wget https://github.com/opensds/opensds/releases/download/$OPENSDS_RELEASE/opensds-ansible-$OPENSDS_RELEASE-linux-amd64.tar.gz
 tar zxvf opensds-ansible-$OPENSDS_RELEASE-linux-amd64.tar.gz
 cd opensds-ansible-$OPENSDS_RELEASE-linux-amd64
