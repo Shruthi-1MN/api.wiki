@@ -17,6 +17,14 @@ ssh-copy-id -i ~/.ssh/id_rsa.pub <ip_address> # IP address of the target machine
 ### Install docker
 If use a standalone cinder as backend, you also need to install docker to run cinder service. Please see the [docker installation document](https://docs.docker.com/engine/installation/linux/docker-ce/ubuntu/) for details.
 
+### Download opensds-ansible release file
+```bash
+export OPENSDS_RELEASE=v0.1.5 # The version MUST be v0.1.5 at least
+wget https://github.com/opensds/opensds/releases/download/$OPENSDS_RELEASE/opensds-ansible-$OPENSDS_RELEASE-linux-amd64.tar.gz
+tar zxvf opensds-ansible-$OPENSDS_RELEASE-linux-amd64.tar.gz
+cd opensds-ansible-$OPENSDS_RELEASE-linux-amd64
+```
+
 ### Install ansible tool
 To install ansible, you can run `install_ansible.sh` directly or input these commands below:
 ```bash
@@ -26,19 +34,11 @@ sudo apt-get install ansible
 ansible --version # Ansible version 2.4.2 or higher is required for ceph; 2.0.0.2 or higher is needed for other backends.
 ```
 
-### Download opensds-ansible release file
-```bash
-export OPENSDS_RELEASE=v0.1.5 # The version MUST be v0.1.5 at least
-wget https://github.com/opensds/opensds/releases/download/$OPENSDS_RELEASE/opensds-ansible-$OPENSDS_RELEASE-linux-amd64.tar.gz
-tar zxvf opensds-ansible-$OPENSDS_RELEASE-linux-amd64.tar.gz
-cd opensds-ansible-$OPENSDS_RELEASE-linux-amd64
-```
-
 ### Configure opensds cluster variables:
 ##### System environment:
 Configure these variables below in `group_vars/common.yml`:
 ```yaml
-opensds_release: v0.1.4 # The version should be at least v0.1.4.
+opensds_release: v0.1.5 # The version should be at least v0.1.5.
 nbp_release: v0.1.0 # The version should be at least v0.1.0.
 
 container_enabled: <false_or_true>
