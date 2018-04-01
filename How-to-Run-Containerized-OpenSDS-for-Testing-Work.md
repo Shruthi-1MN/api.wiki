@@ -55,9 +55,20 @@ sudo vgdisplay # Check if volume group existed
 mkdir -p /etc/opensds/driver && sudo cat > /etc/opensds/driver/lvm.yaml <<OPENSDS_DRIVER_CONFIG_DOC
 tgtBindIp: 0.0.0.0
 pool:
-  "vg001":
-    diskType: SSD
-    AZ: default
+  vg001:
+    storageType: block
+    availabilityZone: default
+    extras:
+      dataStorage:
+        provisioningPolicy: Thin
+        isSpaceEfficient: false
+      ioConnectivity:
+        accessProtocol: iscsi
+        maxIOPS: 7000000
+        maxBWS: 600
+      advanced:
+        diskType: SSD
+        latency: 5ms
 OPENSDS_DRIVER_CONFIG_DOC
 ```
 
