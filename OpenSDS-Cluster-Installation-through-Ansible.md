@@ -19,7 +19,7 @@ If use a standalone cinder as backend, you also need to install docker to run ci
 
 ### Download opensds-ansible release file
 ```bash
-export OPENSDS_RELEASE=v0.1.5 # The version MUST be v0.1.5 at least
+export OPENSDS_RELEASE=v0.1.6 # The version MUST be v0.1.5 at least
 wget https://github.com/opensds/opensds/releases/download/$OPENSDS_RELEASE/opensds-ansible-$OPENSDS_RELEASE-linux-amd64.tar.gz
 tar zxvf opensds-ansible-$OPENSDS_RELEASE-linux-amd64.tar.gz
 cd opensds-ansible-$OPENSDS_RELEASE-linux-amd64
@@ -38,7 +38,7 @@ ansible --version # Ansible version 2.4.2 or higher is required for ceph; 2.0.0.
 ##### System environment:
 Configure these variables below in `group_vars/common.yml`:
 ```yaml
-opensds_release: v0.1.5 # The version should be at least v0.1.5.
+opensds_release: v0.1.6 # The version should be at least v0.1.5.
 nbp_release: v0.1.0 # The version should be at least v0.1.0.
 
 container_enabled: <false_or_true>
