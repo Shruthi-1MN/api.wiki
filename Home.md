@@ -6,12 +6,16 @@ Welcome to the opensds wiki! Here are some highlight pages below:
 - [Minutes of Weekly Meeting](https://docs.google.com/document/d/1OKDp7iDw_l_5kGyniqTKtrwRFAZMvItGghsxfrCqr5c/edit#)
 
 ## Installation and Testing
+If you want deploy and test opensds standalone scenario, please refer to:
 - [OpenSDS Local Cluster Installation through Ansible](https://github.com/opensds/opensds/wiki/OpenSDS-Cluster-Installation-through-Ansible) (Suggested)
+- [Run Containerized OpenSDS Service for Testing](https://github.com/opensds/opensds/wiki/How-to-Run-Containerized-OpenSDS-for-Testing-Work)
 - [Local Cluster Installation with LVM](https://github.com/opensds/opensds/wiki/Local-Cluster-Installation-with-LVM)
 - [Local Cluster Installation with Ceph](https://github.com/opensds/opensds/wiki/Local-Cluster-Installation-with-Ceph)
 - [Local Cluster Installation with Cinder Standalone](https://github.com/opensds/opensds/wiki/Local-Cluster-Installation-with-Cinder-Standalone)
+
+If you want deploy and test opensds integrated with Kubernetes scenario, please refer to:
+- [OpenSDS Integration with Kubernetes CSI](https://github.com/opensds/opensds/wiki/OpenSDS-Integration-with-Kubernetes-CSI)
 - [OpenSDS Installation with Kubernetes Service Catalog](https://github.com/opensds/nbp/blob/master/service-broker/INSTALL.md)
-- [Run Containerized OpenSDS Service for Testing](https://github.com/opensds/opensds/wiki/How-to-Run-Containerized-OpenSDS-for-Testing-Work)
 
 ## Release Planing
 - [How to Run a Release?](https://github.com/opensds/opensds/wiki/How-to-Run-a-Release%3F-(only-for-core-contributors))
