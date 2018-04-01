@@ -66,9 +66,20 @@ OPENSDS_GLOABL_CONFIG_DOC
 cat > /etc/opensds/driver/ceph.yaml <<OPENSDS_CEPH_DIRVER_CONFIG_DOC
 configFile: /etc/ceph/ceph.conf
 pool:
-  "rbd":
-    diskType: SSD
-    AZ: default
+  rbd:
+    storageType: block
+    availabilityZone: default
+    extras:
+      dataStorage:
+        provisioningPolicy: Thin
+        isSpaceEfficient: true
+      ioConnectivity:
+        accessProtocol: rbd
+        maxIOPS: 6000000
+        maxBWS: 500
+      advanced:
+        diskType: SSD
+        latency: 5ms
 OPENSDS_CEPH_DIRVER_CONFIG_DOC
 ```
 
