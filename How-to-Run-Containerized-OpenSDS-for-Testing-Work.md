@@ -55,7 +55,7 @@ sudo pvdisplay # Check if physical volume existed
 sudo vgdisplay # Check if volume group existed
 
 mkdir -p /etc/opensds/driver && sudo cat > /etc/opensds/driver/lvm.yaml <<OPENSDS_DRIVER_CONFIG_DOC
-tgtBindIp: 0.0.0.1
+tgtBindIp: 127.0.0.1
 tgtConfDir: /etc/tgt/conf.d
 pool:
   vg001:
