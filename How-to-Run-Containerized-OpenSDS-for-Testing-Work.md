@@ -15,6 +15,8 @@ socket_order = inc
 [osdsdock]
 api_endpoint = 0.0.0.0:50050
 log_file = /var/log/opensds/osdsdock.log
+# Choose the type of dock resource, only support 'provisioner' and 'attacher'.
+dock_type = provisioner
 # Enabled backend types, such as 'sample', 'lvm', 'ceph', 'cinder', etc.
 enabled_backends = ${BackendType}
 
@@ -53,7 +55,8 @@ sudo pvdisplay # Check if physical volume existed
 sudo vgdisplay # Check if volume group existed
 
 mkdir -p /etc/opensds/driver && sudo cat > /etc/opensds/driver/lvm.yaml <<OPENSDS_DRIVER_CONFIG_DOC
-tgtBindIp: 0.0.0.0
+tgtBindIp: 0.0.0.1
+tgtConfDir: /etc/tgt/conf.d
 pool:
   vg001:
     storageType: block
@@ -75,7 +78,7 @@ OPENSDS_DRIVER_CONFIG_DOC
 ## OpenSDS Service Installation
 If you are a lazy one, just like me, you probably want to do this:(`docker-compose` required)
 ```
-wget https://raw.githubusercontent.com/opensds/opensds/master/docker-compose.yml
+wget https://raw.githubusercontent.com/opensds/opensds/development/docker-compose.yml
 
 docker-compose up
 ```
@@ -102,16 +105,16 @@ docker run -d --net=host -v /usr/share/ca-certificates/:/etc/ssl/certs quay.io/c
  -initial-cluster etcd0=http://${HostIP}:2380 \
  -initial-cluster-state new
 
-docker run -d --net=host -v /etc/opensds:/etc/opensds opensdsio/opensds-controller:latest /usr/bin/osdslet --api-endpoint=0.0.0.0:50040 --db-endpoint=${HostIP}:2379,${HostIP}:2380
+docker run -d --net=host -v /etc/opensds:/etc/opensds opensdsio/opensds-controller:latest /usr/bin/osdslet -logtostderr --api-endpoint=0.0.0.0:50040 --db-endpoint=${HostIP}:2379,${HostIP}:2380
 
-docker run -d --net=host --privileged=true -v /etc/opensds:/etc/opensds opensdsio/opensds-dock:latest /usr/bin/osdsdock --api-endpoint=0.0.0.0:50050 --db-endpoint=${HostIP}:2379,${HostIP}:2380
+docker run -d --net=host --privileged=true -v /etc/opensds:/etc/opensds -v /dev/:/dev/ -v /run/:/run/:shared -v /etc/localtime:/etc/localtime:ro -v /lib/modules:/lib/modules:ro opensdsio/opensds-dock:latest /usr/bin/osdsdock -logtostderr --api-endpoint=0.0.0.0:50050 --db-endpoint=${HostIP}:2379,${HostIP}:2380
 ```
 
 ## Test
 
 ### Download cli tool.
 ```
-curl -sSL https://raw.githubusercontent.com/opensds/opensds/master/osdsctl/bin/osdsctl | mv osdsctl /usr/local/bin/
+curl -sSL https://raw.githubusercontent.com/opensds/opensds/development/osdsctl/bin/osdsctl | mv osdsctl /usr/local/bin/
 
 export OPENSDS_ENDPOINT=http://127.0.0.1:50040
 export OPENSDS_AUTH_STRATEGY=noauth
