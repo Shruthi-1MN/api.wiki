@@ -17,12 +17,10 @@ ssh-copy-id -i ~/.ssh/id_rsa.pub <ip_address> # IP address of the target machine
 ### Install docker
 If use a standalone cinder as backend, you also need to install docker to run cinder service. Please see the [docker installation document](https://docs.docker.com/engine/installation/linux/docker-ce/ubuntu/) for details.
 
-### Download opensds-ansible release file
+### Download opensds-installer code
 ```bash
-export OPENSDS_RELEASE=v0.1.6 # The version MUST be v0.1.5 at least
-wget https://github.com/opensds/opensds/releases/download/$OPENSDS_RELEASE/opensds-ansible-$OPENSDS_RELEASE-linux-amd64.tar.gz
-tar zxvf opensds-ansible-$OPENSDS_RELEASE-linux-amd64.tar.gz
-cd opensds-ansible-$OPENSDS_RELEASE-linux-amd64
+git clone https://github.com/opensds/opensds-installer.git
+cd opensds-installer/ansible
 ```
 
 ### Install ansible tool
@@ -36,27 +34,9 @@ ansible --version # Ansible version 2.4.2 or higher is required for ceph; 2.0.0.
 
 ### Configure opensds cluster variables:
 ##### System environment:
-Configure these variables below in `group_vars/common.yml`:
-```yaml
-opensds_release: v0.1.6 # The version should be at least v0.1.5.
-nbp_release: v0.1.0 # The version should be at least v0.1.0.
-
-container_enabled: <false_or_true>
-```
-
 If you want to integrate OpenSDS with cloud platform (for example k8s), please modify `nbp_plugin_type` variable in `group_vars/common.yml`:
 ```yaml
 nbp_plugin_type: standalone # standalone is the default integration way, but you can change it to 'csi', 'flexvolume'
-```
-
-#### Database configuration
-Currently OpenSDS adopts `etcd` as database backend, and the default db endpoint is `localhost:2379,localhost:2380`. But to avoid some conflicts with existing environment (k8s local cluster), we suggest you change the port of etcd cluster in `group_vars/osdsdb.yml`:
-```yaml
-db_endpoint: localhost:62379,localhost:62380
-
-etcd_host: 127.0.0.1
-etcd_port: 62379
-etcd_peer_port: 62380
 ```
 
 ##### LVM
@@ -72,11 +52,12 @@ vg_name: "specified_vg_name" # Specify a name for VG if choosing lvm
 Modify ```group_vars/lvm/lvm.yaml```, change pool name to be the same as `vg_name` above:
 ```yaml
 tgtBindIp: 127.0.0.1 # change tgtBindIp to your real host ip, run 'ifconfig' to check
+tgtConfDir: /etc/tgt/conf.d
 pool:
   "vg001" # change pool name to be the same as vg_name
 ```
 
-Besides, Change `tgtBindIp` variable in `group_vars/lvm/lvm.yaml` to your real host ip.
+In addition, change `tgtBindIp` variable in `group_vars/lvm/lvm.yaml` to your real host ip.
 
 ##### Ceph
 If `ceph` is chosen as storage backend, modify `group_vars/osdsdock.yml`:
@@ -149,8 +130,8 @@ sudo ansible-playbook site.yml -i local.hosts
 
 ### Configure opensds CLI tool
 ```bash
-sudo cp /opt/opensds-$OPENSDS_RELEASE-linux-amd64/bin/osdsctl /usr/local/bin
-export OPENSDS_ENDPOINT=http://127.0.0.1:50040
+cd $GOPATH/src/github.com/opensds/opensds && sudo cp build/out/bin/osdsctl /usr/local/bin
+export OPENSDS_ENDPOINT=http://{your_real_host_ip}:50040
 export OPENSDS_AUTH_STRATEGY=noauth
 osdsctl pool list # Check if the pool resource is available
 ```
