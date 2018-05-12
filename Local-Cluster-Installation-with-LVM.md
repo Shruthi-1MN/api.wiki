@@ -15,6 +15,13 @@ curl -sSL https://raw.githubusercontent.com/opensds/opensds/master/script/cluste
 ```
 If there is no error report, you'll have all dependency packages installed.
 
+### Authentication configuration
+Because the default authentication strategy is `noauth`, so if you want to enable multi-tenants feature, please set the filed `OPENSDS_AUTH_STRATEGY=keystone` in local.conf file:
+```shell
+cd $GOPATH/src/github.com/opensds/opensds
+vim script/devsds/local.conf
+```
+
 ### Run all services in one command!
 Don't be surprised, you could do it in one command:
 ```
@@ -23,17 +30,24 @@ cd $GOPATH/src/github.com/opensds/opensds && script/devsds/install.sh
 
 ## Testing
 ### Config osdsctl tool.
-```
+```shell
 sudo cp build/out/bin/osdsctl /usr/local/bin
+```
 
+### Set some environment variables.
+```shell
 export OPENSDS_ENDPOINT=http://127.0.0.1:50040
-export OPENSDS_AUTH_STRATEGY=noauth
-osdsctl pool list
+export OPENSDS_AUTH_STRATEGY=noauth # Set the value to keystone for multi-tenants.
 ```
 
-### Create default profile.
+If you choose keystone for authentication strategy, you need to execute different commands for logging in as different roles:
+* For admin role
+```shell
+source /opt/stack/devstack/openrc admin admin
 ```
-osdsctl profile create '{"name": "default", "description": "default policy"}'
+* For user role
+```shell
+source /opt/stack/devstack/openrc
 ```
 
 ### Create a volume.
