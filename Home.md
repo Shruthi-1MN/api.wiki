@@ -7,7 +7,7 @@ Welcome to the opensds wiki! Here are some highlight pages below:
 
 ## Installation and Testing
 If you want to deploy and test opensds standalone scenario, please refer to:
-- [OpenSDS Local Cluster with Multi-tenants Installation](https://github.com/opensds/opensds/wiki/Local-Cluster-Installation-with-LVM)
+- [OpenSDS Local Cluster with Multi-tenants Installation](https://github.com/opensds/opensds/wiki/OpenSDS-Local-Cluster-with-Multi-tenants-Installation)
 - [OpenSDS Local Cluster Installation through Ansible](https://github.com/opensds/opensds/wiki/OpenSDS-Cluster-Installation-through-Ansible)
 - [Run Containerized OpenSDS Service for Testing](https://github.com/opensds/opensds/wiki/How-to-Run-Containerized-OpenSDS-for-Testing-Work)
 
