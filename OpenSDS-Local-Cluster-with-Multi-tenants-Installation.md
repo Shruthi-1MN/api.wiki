@@ -9,7 +9,7 @@ Before you start, please make sure you have all stuffs below ready:
 
 ## Step by Step Installation
 ### Bootstrap
-Firstly, you need to download [bootstrap](https://github.com/opensds/opensds/blob/development/script/cluster/bootstrap.sh) script and run it locally with root access.
+Firstly, you need to download [bootstrap](https://github.com/opensds/opensds/blob/development/devsds/cluster/bootstrap.sh) script and run it locally with root access.
 ```shell
 curl -sSL https://raw.githubusercontent.com/opensds/opensds/master/script/cluster/bootstrap.sh | sudo bash
 ```
