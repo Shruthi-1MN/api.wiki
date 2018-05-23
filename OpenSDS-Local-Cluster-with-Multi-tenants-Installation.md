@@ -9,9 +9,9 @@ Before you start, please make sure you have all stuffs below ready:
 
 ## Step by Step Installation
 ### Bootstrap
-Firstly, you need to download [bootstrap](https://github.com/opensds/opensds/blob/development/devsds/cluster/bootstrap.sh) script and run it locally with root access.
+Firstly, you need to download [bootstrap](https://github.com/opensds/opensds/blob/master/script/devsds/bootstrap.sh) script and run it locally with root access.
 ```shell
-curl -sSL https://raw.githubusercontent.com/opensds/opensds/master/script/cluster/bootstrap.sh | sudo bash
+curl -sSL https://raw.githubusercontent.com/opensds/opensds/master/script/devsds/bootstrap.sh | sudo bash
 ```
 If there is no error report, you'll have all dependency packages installed.
 
@@ -69,6 +69,11 @@ osdsctl volume delete <your_volume_id>
 It's also cool to uninstall the cluster in one command:
 ```
 cd $GOPATH/src/github.com/opensds/opensds && script/devsds/uninstall.sh
+```
+
+If you want to destroy the cluster, please run the command below instead:
+```
+cd $GOPATH/src/github.com/opensds/opensds && script/devsds/uninstall.sh -purge
 ```
 
 Hope you could enjoy it, and more suggestions are welcomed!
