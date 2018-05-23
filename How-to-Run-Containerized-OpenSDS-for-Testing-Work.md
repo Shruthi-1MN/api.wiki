@@ -1,4 +1,4 @@
-Here is a tutorial guiding users and new contributors to get familiar with [OpenSDS](https://github.com/opensds/opensds) by installing a simple containerized local cluster. You can also use the ansible script to install automatically, see detail in [OpenSDS Local Cluster Installation through ansible](https://github.com/opensds/opensds/blob/master/contrib/ansible/README.md).
+Here is a tutorial guiding users and new contributors to get familiar with [OpenSDS](https://github.com/opensds/opensds) by installing a simple containerized local cluster. You can also use the ansible script to install automatically, see detail in [OpenSDS Local Cluster Installation through ansible](https://github.com/opensds/opensds/wiki/OpenSDS-Cluster-Installation-through-Ansible).
 
 ## Pre-configuration
 Before you start, some configurations are required:
@@ -80,7 +80,7 @@ If you are a lazy one, just like me, you probably want to do this:(`docker-compo
 ```
 wget https://raw.githubusercontent.com/opensds/opensds/development/docker-compose.yml
 
-docker-compose up
+docker-compose up -d
 ```
 
 Or you can do this:
@@ -89,7 +89,7 @@ docker run -d --net=host -v /usr/share/ca-certificates/:/etc/ssl/certs quay.io/c
 
 docker run -d --net=host -v /etc/opensds:/etc/opensds opensdsio/opensds-controller:latest
 
-docker run -d --net=host --privileged=true -v /etc/opensds:/etc/opensds opensdsio/opensds-dock:latest
+docker run -d --net=host --privileged=true -v /etc/opensds:/etc/opensds -v /dev/:/dev/ -v /run/:/run/:shared -v /etc/localtime:/etc/localtime:ro -v /lib/modules:/lib/modules:ro opensdsio/opensds-dock:latest
 ```
 
 If you are a smart guy, you probably need to configure your service ip and database endpoint:
