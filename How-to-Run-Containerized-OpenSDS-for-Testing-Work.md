@@ -78,7 +78,7 @@ OPENSDS_DRIVER_CONFIG_DOC
 ## OpenSDS Service Installation
 If you are a lazy one, just like me, you probably want to do this:(`docker-compose` required)
 ```
-wget https://raw.githubusercontent.com/opensds/opensds/development/docker-compose.yml
+wget https://raw.githubusercontent.com/opensds/opensds/master/docker-compose.yml
 
 docker-compose up -d
 ```
@@ -114,7 +114,8 @@ docker run -d --net=host --privileged=true -v /etc/opensds:/etc/opensds -v /dev/
 
 ### Download cli tool.
 ```
-curl -sSL https://raw.githubusercontent.com/opensds/opensds/development/osdsctl/bin/osdsctl | mv osdsctl /usr/local/bin/
+wget https://raw.githubusercontent.com/opensds/opensds/master/osdsctl/bin/osdsctl -O /usr/local/bin/osdsctl
+chmod 755 /usr/local/bin/osdsctl
 
 export OPENSDS_ENDPOINT=http://127.0.0.1:50040
 export OPENSDS_AUTH_STRATEGY=noauth
