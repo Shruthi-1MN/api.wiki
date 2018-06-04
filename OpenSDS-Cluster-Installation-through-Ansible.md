@@ -24,12 +24,12 @@ cd opensds-installer/ansible
 ```
 
 ### Install ansible tool
-To install ansible, you can run `install_ansible.sh` directly or input these commands below:
+To install ansible, run the commands below:
 ```bash
-sudo add-apt-repository ppa:ansible/ansible # This step is needed to upgrade ansible to version 2.4.2 which is required for the ceph backend.
+sudo add-apt-repository ppa:ansible/ansible # This step is needed to upgrade ansible to version 2.4.2 which is required for the "include_tasks" ansible command.
 sudo apt-get update
 sudo apt-get install ansible
-ansible --version # Ansible version 2.4.2 or higher is required for ceph; 2.0.0.2 or higher is needed for other backends.
+ansible --version # Ansible version 2.4.2 or higher is required.
 ```
 
 ### Configure opensds cluster variables:
