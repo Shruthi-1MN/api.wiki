@@ -41,7 +41,7 @@ nbp_plugin_type: standalone # standalone is the default integration way, but you
 
 Change opensds_endpoint to the actual IP address:
 ```yaml
-opensds_endpoint: http://34.234.236.62:50040 # The IP (127.0.0.1) should be replaced with the opensds actual endpoint IP
+opensds_endpoint: http://127.0.0.1:50040 # The IP (127.0.0.1) should be replaced with the opensds actual endpoint IP
 ```
 
 ##### LVM
