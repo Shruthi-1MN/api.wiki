@@ -39,6 +39,11 @@ If you want to integrate OpenSDS with cloud platform (for example k8s), please m
 nbp_plugin_type: standalone # standalone is the default integration way, but you can change it to 'csi', 'flexvolume'
 ```
 
+Change opensds_endpoint to the actual IP address:
+```yaml
+opensds_endpoint: http://34.234.236.62:50040 # The IP (127.0.0.1) should be replaced with the opensds actual endpoint IP
+```
+
 ##### LVM
 If `lvm` is chosen as storage backend, modify `group_vars/osdsdock.yml`:
 ```yaml
