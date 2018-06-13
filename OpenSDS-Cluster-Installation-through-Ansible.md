@@ -33,7 +33,7 @@ If `lvm` is chosen as storage backend, modify `group_vars/osdsdock.yml`:
 enabled_backend: lvm 
 ```
 
-Modify ```group_vars/lvm/lvm.yaml```, change `tgtBindIp to` your real host ip if needed:
+Modify ```group_vars/lvm/lvm.yaml```, change `tgtBindIp` to your real host ip if needed:
 ```yaml
 tgtBindIp: 127.0.0.1 
 ```
