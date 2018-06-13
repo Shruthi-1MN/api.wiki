@@ -1,21 +1,6 @@
 ## 1. How to install an opensds local cluster
 ### Pre-config (Ubuntu 16.04)
-First download some system packages:
-```
-sudo apt-get install -y openssh-server git make gcc
-```
-Then config ```/etc/ssh/sshd_config``` file and change one line:
-```conf
-PermitRootLogin yes
-```
-Next generate ssh-token:
-```bash
-ssh-keygen -t rsa
-ssh-copy-id -i ~/.ssh/id_rsa.pub <ip_address> # IP address of the target machine of the installation
-```
-
-### Install docker
-If use a standalone cinder as backend, you also need to install docker to run cinder service. Please see the [docker installation document](https://docs.docker.com/engine/installation/linux/docker-ce/ubuntu/) for details.
+All the installation work is tested on `Ubuntu 16.04`, please make sure you have installed the right one. Also `root` user is suggested before the installation work starts.
 
 ### Download opensds-installer code
 ```bash
@@ -26,43 +11,32 @@ cd opensds-installer/ansible
 ### Install ansible tool
 To install ansible, run the commands below:
 ```bash
-sudo add-apt-repository ppa:ansible/ansible # This step is needed to upgrade ansible to version 2.4.2 which is required for the "include_tasks" ansible command.
-sudo apt-get update
-sudo apt-get install ansible
+# This step is needed to upgrade ansible to version 2.4.2 which is required for the "include_tasks" ansible command.
+chmod +x ./install_ansible.sh && ./install_ansible
 ansible --version # Ansible version 2.4.2 or higher is required.
 ```
 
 ### Configure opensds cluster variables:
 ##### System environment:
-If you want to integrate OpenSDS with cloud platform (for example k8s), please modify `nbp_plugin_type` variable in `group_vars/common.yml`:
+If you want to integrate OpenSDS with k8s csi, please modify `nbp_plugin_type` to `csi` and also change `opensds_endpoint` field in `group_vars/common.yml`:
 ```yaml
-nbp_plugin_type: standalone # standalone is the default integration way, but you can change it to 'csi', 'flexvolume'
-```
-
-Change opensds_endpoint to the actual IP address:
-```yaml
-opensds_endpoint: http://127.0.0.1:50040 # The IP (127.0.0.1) should be replaced with the opensds actual endpoint IP
+# 'hotpot_only' is the default integration way, but you can change it to 'csi'
+# or 'flexvolume'
+nbp_plugin_type: hotpot_only
+# The IP (127.0.0.1) should be replaced with the opensds actual endpoint IP
+opensds_endpoint: http://127.0.0.1:50040
 ```
 
 ##### LVM
 If `lvm` is chosen as storage backend, modify `group_vars/osdsdock.yml`:
 ```yaml
-enabled_backend: lvm # Change it according to the chosen backend. Supported backends include 'lvm', 'ceph', and 'cinder'
-pv_devices: # Specify block devices and ensure them existed if you choose lvm
-  #- /dev/sdc
-  #- /dev/sdd
-vg_name: "specified_vg_name" # Specify a name for VG if choosing lvm
+enabled_backend: lvm 
 ```
 
-Modify ```group_vars/lvm/lvm.yaml```, change pool name to be the same as `vg_name` above:
+Modify ```group_vars/lvm/lvm.yaml```, change `tgtBindIp to` your real host ip if needed:
 ```yaml
-tgtBindIp: 127.0.0.1 # change tgtBindIp to your real host ip, run 'ifconfig' to check
-tgtConfDir: /etc/tgt/conf.d
-pool:
-  "vg001" # change pool name to be the same as vg_name
+tgtBindIp: 127.0.0.1 
 ```
-
-In addition, change `tgtBindIp` variable in `group_vars/lvm/lvm.yaml` to your real host ip.
 
 ##### Ceph
 If `ceph` is chosen as storage backend, modify `group_vars/osdsdock.yml`:
@@ -123,12 +97,12 @@ Configure the auth and pool options to access cinder in `group_vars/cinder/cinde
 
 ### Check if the hosts can be reached
 ```bash
-sudo ansible all -m ping -i local.hosts
+ansible all -m ping -i local.hosts
 ```
 
 ### Run opensds-ansible playbook to start deploy
 ```bash
-sudo ansible-playbook site.yml -i local.hosts
+ansible-playbook site.yml -i local.hosts
 ```
 
 ## 2. How to test opensds cluster
@@ -170,7 +144,7 @@ osdsctl volume delete <your_volume_id>
 
 ### Run opensds-ansible playbook to clean the environment
 ```bash
-sudo ansible-playbook clean.yml -i local.hosts
+ansible-playbook clean.yml -i local.hosts
 ```
 
 ### Run ceph-ansible playbook to clean ceph cluster if ceph is deployed
