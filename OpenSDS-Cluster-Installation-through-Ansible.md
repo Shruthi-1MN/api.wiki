@@ -12,7 +12,7 @@ cd opensds-installer/ansible
 To install ansible, run the commands below:
 ```bash
 # This step is needed to upgrade ansible to version 2.4.2 which is required for the "include_tasks" ansible command.
-chmod +x ./install_ansible.sh && ./install_ansible
+chmod +x ./install_ansible.sh && ./install_ansible.sh
 ansible --version # Ansible version 2.4.2 or higher is required.
 ```
 
