@@ -13,7 +13,8 @@ If you want to deploy and test opensds standalone scenario, please refer to:
 
 If you want deploy and test opensds integrated with Kubernetes scenario, please refer to:
 - [OpenSDS Integration with Kubernetes CSI](https://github.com/opensds/opensds/wiki/OpenSDS-Integration-with-Kubernetes-CSI)
-- [OpenSDS Installation with Kubernetes Service Catalog](https://github.com/opensds/nbp/blob/master/service-broker/INSTALL.md)
+- [OpenSDS Integration with Kubernetes Flexvolume](https://github.com/opensds/opensds/wiki/OpenSDS-Integration-with-Kubernetes-Flexvolume)
+- [OpenSDS Installation with Kubernetes Service Catalog](https://github.com/opensds/opensds/wiki/OpenSDS-Installation-with-Kubernetes-Service-Catalog)
 
 ## Release Planing
 - [How to Run a Release?](https://github.com/opensds/opensds/wiki/How-to-Run-a-Release%3F-(only-for-core-contributors))
