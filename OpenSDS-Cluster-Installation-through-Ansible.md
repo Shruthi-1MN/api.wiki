@@ -109,9 +109,11 @@ ansible-playbook site.yml -i local.hosts
 
 ### Configure opensds CLI tool
 ```bash
-cd $GOPATH/src/github.com/opensds/opensds && sudo cp build/out/bin/osdsctl /usr/local/bin
+cd $GOPATH/src/github.com/opensds/opensds && sudo cp build/out/bin/osdsctl /usr/local/bin/
 export OPENSDS_ENDPOINT=http://{your_real_host_ip}:50040
-export OPENSDS_AUTH_STRATEGY=noauth
+export OPENSDS_AUTH_STRATEGY=keystone
+source /opt/stack/devstack/openrc admin admin
+
 osdsctl pool list # Check if the pool resource is available
 ```
 
@@ -139,7 +141,6 @@ osdsctl volume list
 osdsctl volume delete <your_volume_id>
 ```
 
-
 ## 3. How to purge and clean opensds cluster
 
 ### Run opensds-ansible playbook to clean the environment
@@ -157,6 +158,5 @@ In addition, clean up the logical partition on the physical block device used by
 
 ### Remove ceph-ansible source code (optional)
 ```bash
-cd ..
 sudo rm -rf /opt/ceph-ansible
 ```
