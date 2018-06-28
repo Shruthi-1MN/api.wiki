@@ -6,7 +6,7 @@ All the installation work is tested on `Ubuntu 16.04`, please make sure you have
 
 Install following packages:
 ```bash
-apt-get install -y git curl
+apt-get install -y git curl wget
 ```
 * docker
 
@@ -71,15 +71,6 @@ tgtBindIp: 127.0.0.1
 If `ceph` is chosen as storage backend, modify `group_vars/osdsdock.yml`:
 ```yaml
 enabled_backend: ceph # Change it according to the chosen backend. Supported backends include 'lvm', 'ceph', and 'cinder'.
-ceph_pools: # Specify pool name randomly if choosing ceph
-  - rbd
-  #- ssd
-  #- sas
-```
-
-Modify ```group_vars/ceph/ceph.yaml```, change pool name to be the same as `ceph_pool_name`. But if you enable multiple pools, please append the current pool format:
-```yaml
-"rbd" # change pool name to be the same as ceph pool
 ```
 
 Configure ```group_vars/ceph/all.yml``` with an example below:
