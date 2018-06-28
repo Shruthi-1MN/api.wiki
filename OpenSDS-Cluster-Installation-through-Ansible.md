@@ -41,7 +41,7 @@ To install ansible, run the commands below:
 ```bash
 # This step is needed to upgrade ansible to version 2.4.2 which is required for the "include_tasks" ansible command.
 chmod +x ./install_ansible.sh && ./install_ansible.sh
-ansible --version # Ansible version 2.4.2 or higher is required.
+ansible --version # Ansible version 2.4.x is required.
 ```
 
 ### Configure opensds cluster variables:
@@ -81,9 +81,7 @@ Modify ```group_vars/ceph/ceph.yaml```, change pool name to be the same as `ceph
 "rbd" # change pool name to be the same as ceph pool
 ```
 
-Configure two files under ```group_vars/ceph```: `all.yml` and `osds.yml`. Here is an example:
-
-```group_vars/ceph/all.yml```:
+Configure ```group_vars/ceph/all.yml``` with an example below:
 ```yml
 ceph_origin: repository
 ceph_repository: community
@@ -91,12 +89,9 @@ ceph_stable_release: luminous # Choose luminous as default version
 public_network: "192.168.3.0/24" # Run 'ip -4 address' to check the ip address
 cluster_network: "{{ public_network }}"
 monitor_interface: eth1 # Change to the network interface on the target machine
-```
-```group_vars/ceph/osds.yml```:
-```yml
 devices: # For ceph devices, append ONE or MULTIPLE devices like the example below:
-    - '/dev/sda' # Ensure this device exists and available if ceph is chosen
-    - '/dev/sdb' # Ensure this device exists and available if ceph is chosen
+  - '/dev/sda' # Ensure this device exists and available if ceph is chosen
+  #- '/dev/sdb'  # Ensure this device exists and available if ceph is chosen
 osd_scenario: collocated
 ```
 
