@@ -2,6 +2,34 @@
 ### Pre-config (Ubuntu 16.04)
 All the installation work is tested on `Ubuntu 16.04`, please make sure you have installed the right one. Also `root` user is suggested before the installation work starts.
 
+* packages
+
+Install following packages:
+```bash
+apt-get install -y git curl
+```
+* docker
+
+Install docker:
+```bash
+curl -sSL https://get.docker.com/ | sh
+```
+* golang
+
+Check golang version information:
+```bash
+root@proxy:~# go version
+go version go1.9.2 linux/amd64
+```
+You can install golang by executing commands below:
+```bash
+wget https://storage.googleapis.com/golang/go1.9.2.linux-amd64.tar.gz
+tar -C /usr/local -xzf go1.9.2.linux-amd64.tar.gz
+echo 'export PATH=$PATH:/usr/local/go/bin' >> /etc/profile
+echo 'export GOPATH=$HOME/gopath' >> /etc/profile
+source /etc/profile
+```
+
 ### Download opensds-installer code
 ```bash
 git clone https://github.com/opensds/opensds-installer.git
