@@ -13,7 +13,6 @@ apt-get install -y git curl
 Install docker:
 ```bash
 wget https://download.docker.com/linux/ubuntu/dists/xenial/pool/stable/amd64/docker-ce_18.03.1~ce-0~ubuntu_amd64.deb
-
 dpkg -i docker-ce_18.03.1~ce-0~ubuntu_amd64.deb 
 ```
 * golang
