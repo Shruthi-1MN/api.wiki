@@ -122,10 +122,10 @@ ansible-playbook site.yml -i local.hosts
 ```
 
 ## 2. How to test opensds cluster
-
-### Configure opensds CLI tool
+### OpenSDS CLI
+Firstly configure opensds CLI tool:
 ```bash
-cd $GOPATH/src/github.com/opensds/opensds && sudo cp build/out/bin/osdsctl /usr/local/bin/
+sudo cp /opt/opensds-linux-amd64/bin/osdsctl /usr/local/bin/
 export OPENSDS_ENDPOINT=http://{your_real_host_ip}:50040
 export OPENSDS_AUTH_STRATEGY=keystone
 source /opt/stack/devstack/openrc admin admin
@@ -133,12 +133,12 @@ source /opt/stack/devstack/openrc admin admin
 osdsctl pool list # Check if the pool resource is available
 ```
 
-### Create a default profile first.
+Then create a default profile:
 ```
 osdsctl profile create '{"name": "default", "description": "default policy"}'
 ```
 
-### Create a volume.
+Create a volume:
 ```
 osdsctl volume create 1 --name=test-001
 ```
@@ -147,15 +147,20 @@ For cinder, az needs to be specified.
 osdsctl volume create 1 --name=test-001 --az nova
 ```
 
-### List all volumes.
+List all volumes:
 ```
 osdsctl volume list
 ```
 
-### Delete the volume.
+Delete the volume:
 ```
 osdsctl volume delete <your_volume_id>
 ```
+
+### OpenSDS UI
+OpenSDS UI dashboard is available at `http://{your_host_ip}:8088`, please login the dashboard using the default admin credentials: `admin/opensds@123`. Create tenant, user, and profiles as admin.
+
+Logout of the dashboard as admin and login the dashboard again as a non-admin user to create volume, snapshot, expand volume, create volume from snapshot, create volume group.
 
 ## 3. How to purge and clean opensds cluster
 
