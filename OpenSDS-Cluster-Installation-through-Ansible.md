@@ -129,10 +129,6 @@ Create a volume:
 ```
 osdsctl volume create 1 --name=test-001
 ```
-For cinder, az needs to be specified.
-```
-osdsctl volume create 1 --name=test-001 --az nova
-```
 
 List all volumes:
 ```
