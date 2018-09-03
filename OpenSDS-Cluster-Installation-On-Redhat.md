@@ -134,7 +134,6 @@ osdsdock --daemon
 ### OpenSDS CLI
 Firstly configure opensds CLI tool:
 ```bash
-sudo cp /opt/opensds-linux-amd64/bin/osdsctl /usr/local/bin/
 export OPENSDS_ENDPOINT=http://192.168.0.2:50040
 export OPENSDS_AUTH_STRATEGY=noauth
 
