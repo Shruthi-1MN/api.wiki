@@ -31,16 +31,16 @@
 	```
 
 ### [kubernetes](https://github.com/kubernetes/kubernetes) local cluster
-* You can startup `v1.10.0` k8s local cluster by executing commands blow:
+* You can startup `v1.12.0` k8s local cluster by executing commands blow:
 
 	```
 	cd $HOME
 	git clone https://github.com/kubernetes/kubernetes.git
 	cd $HOME/kubernetes
-	git checkout v1.10.0
+	git checkout v1.12.0
 	make
 	echo alias kubectl='$HOME/kubernetes/cluster/kubectl.sh' >> /etc/profile
-	ALLOW_PRIVILEGED=true FEATURE_GATES=CSIPersistentVolume=true,MountPropagation=true RUNTIME_CONFIG="storage.k8s.io/v1alpha1=true" LOG_LEVEL=5 hack/local-up-cluster.sh
+	ALLOW_PRIVILEGED=true FEATURE_GATES=CSIPersistentVolume=true,MountPropagation=true,VolumeSnapshotDataSource=true  RUNTIME_CONFIG="storage.k8s.io/v1alpha1=true" LOG_LEVEL=5 hack/local-up-cluster.sh
 	```
 
 ### [opensds](https://github.com/opensds/opensds) local cluster
