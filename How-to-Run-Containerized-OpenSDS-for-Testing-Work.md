@@ -114,7 +114,9 @@ docker run -d --net=host --privileged=true -v /etc/opensds:/etc/opensds -v /dev/
 
 ### Download cli tool.
 ```
-wget https://raw.githubusercontent.com/opensds/opensds/master/osdsctl/bin/osdsctl -O /usr/local/bin/osdsctl
+wget https://github.com/opensds/opensds/releases/download/v0.3.0/opensds-hotpot-v0.3.0-linux-amd64.tar.gz 
+tar xvf opensds-hotpot-v0.3.0-linux-amd64.tar.gz 
+cp opensds-hotpot-v0.3.0-linux-amd64/bin/* /usr/local/bin
 chmod 755 /usr/local/bin/osdsctl
 
 export OPENSDS_ENDPOINT=http://127.0.0.1:50040
