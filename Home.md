@@ -3,6 +3,7 @@ Welcome to the opensds wiki! Here are some highlight pages below:
 ## Community Contribution
 - [OpenSDS Controller Project Roadmap](https://github.com/opensds/opensds/wiki/OpenSDS-Controller-Project-Roadmap)
 - [OpenSDS Controller Project Contribution Tutorial](https://github.com/opensds/opensds/wiki/OpenSDS-Controller-Project-Contribution-Tutorial)
+- [Contributing to OpenSDS Storage Driver](https://github.com/opensds/opensds/wiki/Develop-new-storage-driver-for-OpenSDS)
 - [Minutes of Weekly Meeting](https://docs.google.com/document/d/1OKDp7iDw_l_5kGyniqTKtrwRFAZMvItGghsxfrCqr5c/edit#)
 
 ## Installation and Testing
