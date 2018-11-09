@@ -8,7 +8,7 @@ git checkout -b new_driver origin/development
 ```
 ### Code development
 All drivers should be implement in ```contrib/drivers/```.
-* create a driver directory.
+* create a `newdriver` folder.
 ``` shell 
 mkdir -p contrib/drivers/newdriver
 touch contrib/drivers/newdriver/driver.go
