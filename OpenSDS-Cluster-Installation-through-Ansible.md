@@ -6,7 +6,7 @@ All the installation work is tested on `Ubuntu 16.04`, please make sure you have
 
 Install following packages:
 ```bash
-apt-get install -y git curl wget
+apt-get install -y git curl wget libltdl7
 ```
 * docker
 
@@ -15,17 +15,21 @@ Install docker:
 wget https://download.docker.com/linux/ubuntu/dists/xenial/pool/stable/amd64/docker-ce_18.03.1~ce-0~ubuntu_amd64.deb
 dpkg -i docker-ce_18.03.1~ce-0~ubuntu_amd64.deb 
 ```
+Install docker-compose:
+```bash
+apt-get install -y docker-compose
+```
 * golang
 
-Check golang version information:
+Check golang version information (v1.11.x):
 ```bash
 root@proxy:~# go version
-go version go1.9.2 linux/amd64
+go version go1.11.2 linux/amd64
 ```
 You can install golang by executing commands below:
 ```bash
-wget https://storage.googleapis.com/golang/go1.9.2.linux-amd64.tar.gz
-tar -C /usr/local -xzf go1.9.2.linux-amd64.tar.gz
+wget https://storage.googleapis.com/golang/go1.11.2.linux-amd64.tar.gz
+tar -C /usr/local -xzf go1.11.2.linux-amd64.tar.gz
 echo 'export PATH=$PATH:/usr/local/go/bin' >> /etc/profile
 echo 'export GOPATH=$HOME/gopath' >> /etc/profile
 source /etc/profile
