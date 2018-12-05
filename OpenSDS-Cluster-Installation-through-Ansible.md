@@ -116,7 +116,7 @@ ansible-playbook site.yml -i local.hosts
 ### OpenSDS CLI
 Firstly configure opensds CLI tool:
 ```bash
-sudo cp /opt/opensds-linux-amd64/bin/osdsctl /usr/local/bin/
+sudo cp /opt/opensds-hotpot-linux-amd64/bin/osdsctl /usr/local/bin/
 export OPENSDS_ENDPOINT=http://{your_real_host_ip}:50040
 export OPENSDS_AUTH_STRATEGY=keystone
 source /opt/stack/devstack/openrc admin admin
