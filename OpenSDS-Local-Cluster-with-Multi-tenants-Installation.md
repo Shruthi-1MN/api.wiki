@@ -9,7 +9,7 @@ Before you start, please make sure you have all stuffs below ready:
 
 ## Step by Step Installation
 There are three project providing to user: OpenSDS(HotPot), Multi-Cloud, Dashboard.
-### OpenSDS(HotPot)
+### OpenSDS (Hotpot)
 #### Bootstrap
 Firstly, you need to download [bootstrap](https://github.com/opensds/opensds/blob/master/script/devsds/bootstrap.sh) script and run it locally with root access.
 ```shell
@@ -47,7 +47,7 @@ docker run -d --net=host --name opensds-dashborad opensdsio/dashboard:latest
 ### Testing local cluster using dashboard.
 Open your browser and input dashboard URL: http://hostIP:8088 to enter OpenSDS dashboard. Following is the initial account for administrator user:
 ```
-UserName: admin
+Username: admin
 Password: opensds@123
 ```
 ### Testing OpenSDS(Hotpot) using CLI.
