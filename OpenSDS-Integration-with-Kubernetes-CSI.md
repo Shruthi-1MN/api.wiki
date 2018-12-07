@@ -14,33 +14,37 @@
 	```
 	root@proxy:~# docker version
 	Client:
-	 Version:      1.12.6
-	 API version:  1.24
-	 Go version:   go1.6.2
-	 Git commit:   78d1802
-	 Built:        Tue Jan 31 23:35:14 2017
-	 OS/Arch:      linux/amd64
-	
-	Server:
-	 Version:      1.12.6
-	 API version:  1.24
-	 Go version:   go1.6.2
-	 Git commit:   78d1802
-	 Built:        Tue Jan 31 23:35:14 2017
-	 OS/Arch:      linux/amd64
+         Version:      18.03.1-ce
+         API version:  1.37
+         Go version:   go1.9.5
+         Git commit:   9ee9f40
+         Built:        Thu Apr 26 07:17:20 2018
+         OS/Arch:      linux/amd64
+         Experimental: false
+         Orchestrator: swarm
+
+        Server:
+         Engine:
+          Version:      18.03.1-ce
+          API version:  1.37 (minimum version 1.12)
+          Go version:   go1.9.5
+          Git commit:   9ee9f40
+          Built:        Thu Apr 26 07:15:30 2018
+          OS/Arch:      linux/amd64
+          Experimental: false
 	```
 
 ### [kubernetes](https://github.com/kubernetes/kubernetes) local cluster
-* You can startup `v1.12.0` k8s local cluster by executing commands blow:
+* You can startup `v1.13.0` k8s local cluster by executing commands blow, etcd version 3.2.24 or greater required:
 
 	```
 	cd $HOME
 	git clone https://github.com/kubernetes/kubernetes.git
 	cd $HOME/kubernetes
-	git checkout v1.12.0
+	git checkout v1.13.0
 	make
 	echo alias kubectl='$HOME/kubernetes/cluster/kubectl.sh' >> /etc/profile
-	ALLOW_PRIVILEGED=true FEATURE_GATES=CSIPersistentVolume=true,MountPropagation=true,VolumeSnapshotDataSource=true  RUNTIME_CONFIG="storage.k8s.io/v1alpha1=true" LOG_LEVEL=5 hack/local-up-cluster.sh
+	ALLOW_PRIVILEGED=true FEATURE_GATES=VolumeSnapshotDataSource=true,CSINodeInfo=true,CSIDriverRegistry=true hack/local-up-cluster.sh
 	```
 
 ### [opensds](https://github.com/opensds/opensds) local cluster
