@@ -6,7 +6,7 @@ All the installation work is tested on `Ubuntu 16.04`, please make sure you have
 
 Install following packages:
 ```bash
-apt-get install -y git curl wget libltdl7
+apt-get install -y git curl wget libltdl7 libseccomp2
 ```
 * docker
 
