@@ -1,6 +1,6 @@
 ## 1. How to install an opensds local cluster
 ### Pre-config (Ubuntu 16.04)
-All the installation work is tested on `Ubuntu 16.04`, please make sure you have installed the right one. Also `root` user is suggested before the installation work starts.
+All the installation work is tested on `Ubuntu 16.04`, please make sure you have installed the right one. Also `root` user is REQUIRED before the installation work starts.
 
 * packages
 
