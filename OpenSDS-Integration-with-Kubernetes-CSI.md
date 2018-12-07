@@ -55,7 +55,7 @@
 * Change the workplace
 
 	```
-	cd /opt/opensds-k8s-linux-amd64
+	cd /opt/opensds-sushi-linux-amd64
 	```
 
 * Create example nginx application
