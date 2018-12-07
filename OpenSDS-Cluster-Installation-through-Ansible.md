@@ -51,13 +51,21 @@ ansible --version # Ansible version 2.4.x is required.
 
 ### Configure opensds cluster variables:
 ##### System environment:
-If you want to integrate OpenSDS with k8s csi, please modify `nbp_plugin_type` to `csi` and also change `opensds_endpoint` field in `group_vars/common.yml`:
+Firstly you need to modify `host_ip` in `group_vars/common.yml`, and you can specify which project (hotpot or gelato) to be deployed:
+```yaml
+# This field indicates local machine host ip
+host_ip: 127.0.0.1
+
+# This field indicates which project should be deploy
+# 'hotpot', 'gelato' or 'all'
+deploy_project: all
+```
+
+If you want to integrate OpenSDS with k8s csi, please modify `nbp_plugin_type` to `csi` in `group_vars/sushi.yml`:
 ```yaml
 # 'hotpot_only' is the default integration way, but you can change it to 'csi'
 # or 'flexvolume'
 nbp_plugin_type: hotpot_only
-# The IP (127.0.0.1) should be replaced with the opensds actual endpoint IP
-opensds_endpoint: http://127.0.0.1:50040
 ```
 
 ##### LVM
