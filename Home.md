@@ -24,5 +24,6 @@ If you want to deploy and test opensds integrated with Kubernetes scenario, plea
 - [How to Run a Release?](https://github.com/opensds/opensds/wiki/How-to-Run-a-Release%3F-(only-for-core-contributors))
  (only for core contributors)
 - Release Work Tracking
+  - [Bali](https://github.com/opensds/opensds/projects/3)
   - [Aruba](https://github.com/opensds/opensds/projects/2)
   - [Zealand](https://github.com/opensds/opensds/projects/1)
