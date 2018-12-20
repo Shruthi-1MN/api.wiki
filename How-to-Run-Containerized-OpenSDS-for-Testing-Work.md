@@ -11,6 +11,7 @@ api_endpoint = 0.0.0.0:50040
 graceful = True
 log_file = /var/log/opensds/osdslet.log
 socket_order = inc
+auth_strategy = noauth
 
 [osdsdock]
 api_endpoint = 0.0.0.0:50050
@@ -114,9 +115,9 @@ docker run -d --net=host --privileged=true -v /etc/opensds:/etc/opensds -v /dev/
 
 ### Download cli tool.
 ```
-wget https://github.com/opensds/opensds/releases/download/v0.3.0/opensds-hotpot-v0.3.0-linux-amd64.tar.gz 
-tar xvf opensds-hotpot-v0.3.0-linux-amd64.tar.gz 
-cp opensds-hotpot-v0.3.0-linux-amd64/bin/* /usr/local/bin
+wget https://github.com/opensds/opensds/releases/download/v0.4.0/opensds-hotpot-v0.4.0-linux-amd64.tar.gz 
+tar xvf opensds-hotpot-v0.4.0-linux-amd64.tar.gz 
+cp opensds-hotpot-v0.4.0-linux-amd64/bin/* /usr/local/bin
 chmod 755 /usr/local/bin/osdsctl
 
 export OPENSDS_ENDPOINT=http://127.0.0.1:50040
