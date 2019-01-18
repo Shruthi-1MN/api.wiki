@@ -12,8 +12,8 @@ apt-get install -y git curl wget libltdl7 libseccomp2
 
 Install docker:
 ```bash
-wget https://download.docker.com/linux/ubuntu/dists/xenial/pool/stable/amd64/docker-ce_18.03.1~ce-0~ubuntu_amd64.deb
-dpkg -i docker-ce_18.03.1~ce-0~ubuntu_amd64.deb 
+wget https://download.docker.com/linux/ubuntu/dists/xenial/pool/stable/amd64/docker-ce_18.06.1~ce-0~ubuntu_amd64.deb
+dpkg -i docker-ce_18.06.1~ce-0~ubuntu_amd64.deb 
 ```
 Install docker-compose:
 ```bash
