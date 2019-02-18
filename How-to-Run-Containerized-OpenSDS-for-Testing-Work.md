@@ -6,25 +6,32 @@ Before you start, some configurations are required:
 export BackendType="sample" # 'sample' is the default option, currently also support 'lvm'
 
 mkdir -p /etc/opensds && sudo cat > /etc/opensds/opensds.conf <<OPENSDS_GLOABL_CONFIG_DOC
-[osdslet]
+[osdsapiserver]
 api_endpoint = 0.0.0.0:50040
-graceful = True
-log_file = /var/log/opensds/osdslet.log
-socket_order = inc
 auth_strategy = noauth
+# If https is enabled, the default value of cert file
+# is /opt/opensds-security/opensds/opensds-cert.pem,
+# and key file is /opt/opensds-security/opensds/opensds-key.pem
+https_enabled = False
+beego_https_cert_file =
+beego_https_key_file =
+# Encryption and decryption tool. Default value is aes.
+password_decrypt_tool = aes
+
+[osdslet]
+api_endpoint = 0.0.0.0:50049
 
 [osdsdock]
 api_endpoint = 0.0.0.0:50050
-log_file = /var/log/opensds/osdsdock.log
 # Choose the type of dock resource, only support 'provisioner' and 'attacher'.
 dock_type = provisioner
-# Enabled backend types, such as 'sample', 'lvm', 'ceph', 'cinder', etc.
-enabled_backends = ${BackendType}
+# Specify which backends should be enabled, sample,ceph,cinder,lvm and so on.
+enabled_backends = sample
 
 [sample]
 name = sample
-description = Sample backend for testing
-driver_name = default
+description = Sample Test
+driver_name = sample
 
 [ceph]
 name = ceph
@@ -43,11 +50,25 @@ name = lvm
 description = LVM Test
 driver_name = lvm
 config_path = /etc/opensds/driver/lvm.yaml
+host_based_replication_driver = DRBD
+
+[huawei_dorado]
+name = dorado
+description = dorado Test
+driver_name = dorado
+config_path = /etc/opensds/driver/dorado.yaml
+replication_type = array_based
+
+[huawei_fusionstorage]
+name = fusionstorage backend
+description = This is a fusionstorage backend service
+driver_name = huawei_fusionstorage
+config_path = /etc/opensds/driver/fusionstorage.yaml
 
 [database]
-# Enabled database types, such as etcd, mysql, fake, etc.
+credential = opensds:password@127.0.0.1:3306/dbname
+endpoint = localhost:2379,localhost:2380
 driver = etcd
-endpoint = 127.0.0.1:2379,127.0.0.1:2380
 OPENSDS_GLOABL_CONFIG_DOC
 ```
 If you choose `lvm` as backend, you need to make sure physical volume and volume group existed. Besides, you need to configure lvm driver.
@@ -88,6 +109,8 @@ Or you can do this:
 ```
 docker run -d --net=host -v /usr/share/ca-certificates/:/etc/ssl/certs quay.io/coreos/etcd:latest
 
+docker run -d --net=host -v /etc/opensds:/etc/opensds opensdsio/opensds-apiserver:latest
+
 docker run -d --net=host -v /etc/opensds:/etc/opensds opensdsio/opensds-controller:latest
 
 docker run -d --net=host --privileged=true -v /etc/opensds:/etc/opensds -v /dev/:/dev/ -v /run/:/run/:shared -v /etc/localtime:/etc/localtime:ro -v /lib/modules:/lib/modules:ro opensdsio/opensds-dock:latest
@@ -106,7 +129,9 @@ docker run -d --net=host -v /usr/share/ca-certificates/:/etc/ssl/certs quay.io/c
  -initial-cluster etcd0=http://${HostIP}:2380 \
  -initial-cluster-state new
 
-docker run -d --net=host -v /etc/opensds:/etc/opensds opensdsio/opensds-controller:latest /usr/bin/osdslet -logtostderr --api-endpoint=0.0.0.0:50040 --db-endpoint=${HostIP}:2379,${HostIP}:2380
+docker run -d --net=host -v /etc/opensds:/etc/opensds opensdsio/opensds-apiserver:latest /usr/bin/osdsapiserver --api-endpoint=0.0.0.0:50040 --db-endpoint=${HostIP}:2379,${HostIP}:2380
+
+docker run -d --net=host -v /etc/opensds:/etc/opensds opensdsio/opensds-controller:latest /usr/bin/osdslet --api-endpoint=0.0.0.0:50040 --db-endpoint=${HostIP}:2379,${HostIP}:2380
 
 docker run -d --net=host --privileged=true -v /etc/opensds:/etc/opensds -v /dev/:/dev/ -v /run/:/run/:shared -v /etc/localtime:/etc/localtime:ro -v /lib/modules:/lib/modules:ro opensdsio/opensds-dock:latest /usr/bin/osdsdock -logtostderr --api-endpoint=0.0.0.0:50050 --db-endpoint=${HostIP}:2379,${HostIP}:2380
 ```
@@ -115,9 +140,9 @@ docker run -d --net=host --privileged=true -v /etc/opensds:/etc/opensds -v /dev/
 
 ### Download cli tool.
 ```
-wget https://github.com/opensds/opensds/releases/download/v0.4.0/opensds-hotpot-v0.4.0-linux-amd64.tar.gz 
-tar xvf opensds-hotpot-v0.4.0-linux-amd64.tar.gz 
-cp opensds-hotpot-v0.4.0-linux-amd64/bin/* /usr/local/bin
+wget https://github.com/opensds/opensds/releases/download/v0.5.0/opensds-hotpot-v0.5.0-linux-amd64.tar.gz 
+tar xvf opensds-hotpot-v0.5.0-linux-amd64.tar.gz 
+cp opensds-hotpot-v0.5.0-linux-amd64/bin/* /usr/local/bin
 chmod 755 /usr/local/bin/osdsctl
 
 export OPENSDS_ENDPOINT=http://127.0.0.1:50040
