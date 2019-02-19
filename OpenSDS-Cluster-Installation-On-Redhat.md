@@ -24,9 +24,9 @@ cp etcd-v3.3.9-linux-amd64/etcd* /usr/local/bin/
 #### Download binary
 ```
 # OpenSDS
-wget https://github.com/opensds/opensds/releases/download/v0.3.0/opensds-hotpot-v0.3.0-linux-amd64.tar.gz 
-tar xvf opensds-hotpot-v0.3.0-linux-amd64.tar.gz 
-cp opensds-hotpot-v0.3.0-linux-amd64/bin/* /usr/local/bin 
+wget https://github.com/opensds/opensds/releases/download/v0.5.0/opensds-hotpot-v0.5.0-linux-amd64.tar.gz 
+tar xvf opensds-hotpot-v0.5.0-linux-amd64.tar.gz 
+cp opensds-hotpot-v0.5.0-linux-amd64/bin/* /usr/local/bin 
 ```
 
 #### Create LVM volume group
