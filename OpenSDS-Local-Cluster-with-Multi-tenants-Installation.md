@@ -8,7 +8,7 @@ Before you start, please make sure you have all stuffs below ready:
 - Some tools (`git`, `make` and `gcc`) prepared.
 
 ## Step by Step Installation
-There are three project providing to user: OpenSDS(HotPot), Multi-Cloud, Dashboard.
+There are three project providing to user: OpenSDS(Hotpot), Multi-Cloud, Dashboard.
 ### OpenSDS (Hotpot)
 #### Bootstrap
 Firstly, you need to download [bootstrap](https://github.com/opensds/opensds/blob/master/script/devsds/bootstrap.sh) script and run it locally with root access.
@@ -89,7 +89,7 @@ osdsctl volume delete <your_volume_id>
 ```
 
 ## Uninstall the local cluster
-### OpenSDS(HotPot)
+### OpenSDS(Hotpot)
 It's also cool to uninstall the cluster in one command:
 ```
 cd $GOPATH/src/github.com/opensds/opensds && script/devsds/uninstall.sh
