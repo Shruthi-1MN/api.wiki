@@ -12,8 +12,8 @@ apt-get install -y git curl wget libltdl7 libseccomp2 libffi-dev
 
 Install docker:
 ```bash
-wget https://download.docker.com/linux/ubuntu/dists/xenial/pool/stable/amd64/docker-ce_18.06.1~ce-0~ubuntu_amd64.deb
-dpkg -i docker-ce_18.06.1~ce-0~ubuntu_amd64.deb 
+wget https://download.docker.com/linux/ubuntu/dists/xenial/pool/stable/amd64/docker-ce_18.06.1~ce~3-0~ubuntu_amd64.deb
+dpkg -i docker-ce_18.06.1~ce~3-0~ubuntu_amd64.deb 
 ```
 Install docker-compose:
 ```bash
@@ -39,6 +39,8 @@ source /etc/profile
 ### Download opensds-installer code
 ```bash
 git clone https://github.com/opensds/opensds-installer.git
+# Checkout the latest stable release. Current stable release: stable/bali
+git checkout stable/bali  
 cd opensds-installer/ansible
 ```
 
@@ -111,6 +113,13 @@ use_cinder_standalone: true
 
 Configure the auth and pool options to access cinder in `group_vars/cinder/cinder.yaml`. Do not need to make additional configure changes if using cinder standalone.
 
+### Set `HOST_IP` environment variable
+The `HOST_IP` environment variable has to be set to your local machine IP address
+```bash
+export HOST_IP={your_real_host_ip}
+echo $HOST_IP
+```
+
 ### Check if the hosts can be reached
 ```bash
 ansible all -m ping -i local.hosts
@@ -119,6 +128,8 @@ ansible all -m ping -i local.hosts
 ### Run opensds-ansible playbook to start deploy
 ```bash
 ansible-playbook site.yml -i local.hosts
+# You can use the -vvv option to enable verbose display and debug mode.
+ansible-playbook site.yml -i local.hosts -vvv
 ```
 
 ## 2. How to test opensds cluster
@@ -179,6 +190,8 @@ We would be grateful if you could [report issues](https://github.com/opensds/ope
 ### Run opensds-ansible playbook to clean the environment
 ```bash
 ansible-playbook clean.yml -i local.hosts
+# You can use the -vvv option to enable verbose display and debug mode.
+ansible-playbook clean.yml -i local.hosts -vvv
 ```
 
 ### Run ceph-ansible playbook to clean ceph cluster if ceph is deployed
