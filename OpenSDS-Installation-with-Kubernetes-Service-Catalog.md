@@ -3,11 +3,11 @@ In this tutorial, we will show how OpenSDS provide block storage as a service fo
 ## Pre-configuration
 
 ### Check it out about your os (very important)
-Please NOTICE that the installation tutorial is tested on Ubuntu16.04, and we SUGGEST you follow our styles and use Ubuntu16.04+.
+Please NOTICE that the installation tutorial is tested on Ubuntu 16.04, and we SUGGEST you follow our styles and use Ubuntu 16.04+.
 
 ### Install some package dependencies
 ```
-apt-get install gcc make libc-dev
+apt-get update && apt-get install -y gcc make libc-dev
 ```
 ### Install docker
 ```bash
