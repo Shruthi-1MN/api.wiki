@@ -7,34 +7,26 @@ Please NOTICE that the installation tutorial is tested on Ubuntu16.04, and we SU
 
 ### Install some package dependencies
 ```
-apt-get install gcc make libc-dev docker.io
+apt-get install gcc make libc-dev
 ```
-If the docker command doesn't work, try to restart it:
-```
-sudo service docker stop
-sudo nohup docker daemon -H tcp://0.0.0.0:2375 -H unix:///var/run/docker.sock &
-```
-
-### Local Kubernetes Cluster Setup
-
-* You can download and build k8s local cluster by executing commands blow:
-```
-mkdir -p /opt && cd /opt
-git clone https://github.com/kubernetes/kubernetes.git -b v1.10.0
-cd kubernetes && make
+### Install docker
+```bash
+wget https://download.docker.com/linux/ubuntu/dists/xenial/pool/stable/amd64/docker-ce_18.06.1~ce~3-0~ubuntu_amd64.deb
+dpkg -i docker-ce_18.06.1~ce~3-0~ubuntu_amd64.deb 
 ```
 
-* Modify one line in `hack/local-up-cluster.sh` to enable PodPreset by appending `PodPreset` to ADMISSION_CONTROL:
-```
-ADMISSION_CONTROL=Initializers,NamespaceLifecycle,LimitRanger,ServiceAccount{security_admission},DefaultStorageClass,DefaultTolerationSeconds,GenericAdmissionWebhook,ResourceQuota,PodPreset
-```
+### [kubernetes](https://github.com/kubernetes/kubernetes) local cluster
+* You can startup `v1.13.0` k8s local cluster by executing commands blow, etcd version 3.2.24 or greater required:
 
-* Set up k8s cluster:
-```
-echo alias kubectl='/opt/kubernetes/cluster/kubectl.sh' >> /etc/profile
-RUNTIME_CONFIG=settings.k8s.io/v1alpha1=true AUTHORIZATION_MODE=Node,RBAC hack/local-up-cluster.sh -O
-kubectl get pod (check if k8s cluster running)
-```
+	```
+	cd $HOME
+	git clone https://github.com/kubernetes/kubernetes.git
+	cd $HOME/kubernetes
+	git checkout v1.13.0
+	make
+	echo alias kubectl='$HOME/kubernetes/cluster/kubectl.sh' >> /etc/profile
+	AUTHORIZATION_MODE=Node,RBAC hack/local-up-cluster.sh -O
+	```
 
 ### Install helm (from scipt)
 To avoid some errors, please make sure your helm version is more than v2.7.0:
@@ -48,9 +40,9 @@ kubectl.sh get po -n kube-system (check if the till-deploy pod is running)
 
 ## Service Catalog Setup
 
-### Tiller permissions
+### Tiller Permissions
 
-Tiller is the in-cluster server component of Helm. By default, 
+Tiller is the in-cluster server component of Helm. By default,
 `helm init` installs the Tiller pod into the `kube-system` namespace,
 and configures Tiller to use the `default` service account.
 
@@ -63,9 +55,9 @@ kubectl create clusterrolebinding tiller-cluster-admin \
     --serviceaccount=kube-system:default
 ```
 
-### Helm repository setup
+### Helm Repository Setup
 
-Service Catalog is easily installed via a 
+Service Catalog is easily installed via a
 [Helm chart](https://github.com/kubernetes/helm/blob/master/docs/charts.md).
 
 This chart is located in a
@@ -89,25 +81,26 @@ NAME           	VERSION	DESCRIPTION
 svc-cat/catalog	x,y.z  	service-catalog API server and controller-manag...
 ```
 
-Now that your cluster and Helm are configured properly, installing Service Catalog is simple:
+Now that your cluster and Helm are configured properly, installing
+Service Catalog is simple:
+
 ```console
 helm install svc-cat/catalog \
     --name catalog --namespace catalog
 ```
 
 ## OpenSDS Service Broker Configuration
-
-* OpenSDS local cluster installation
+### OpenSDS local cluster installation
 
 For testing purposes you can deploy OpenSDS local cluster referring to the [OpenSDS Cluster Installation through Ansible](https://github.com/opensds/opensds/wiki/OpenSDS-Cluster-Installation-through-Ansible) wiki.
 
-* Service broker
-
+### Service broker
 Firstly, please modify the endpoint IP:
 ```
-git clone https://github.com/opensds/nbp.git
-cd nbp/service-broker
-vim charts/values.yaml
+wget https://github.com/opensds/opensds-installer/releases/download/v0.5.1/opensds-installer-v0.5.1.tar.gz
+tar zxvf opensds-installer-v0.5.1.tar.gz
+cd opensds-installer-v0.5.1/charts
+vim servicebroker/values.yaml
 ```
 
 Replace `opensdsEndpoint` with your host ip:
@@ -119,8 +112,8 @@ opensdsAuthStrategy: noauth
 
 Then install it through helm:
 ```
-helm install charts/ --name service-broker --namespace service-broker
-kubectl get pod -n service-broker
+helm install servicebroker/ --name service-broker --namespace opensds
+kubectl get pod -n opensds
 kubectl get clusterservicebrokers,clusterserviceclasses,serviceinstances,servicebindings
 ```
 
@@ -152,7 +145,7 @@ kubectl get secrets service-binding -o yaml -n opensds
 kubectl get secrets service-binding -o yaml -n opensds | grep volumeId | awk  '{print $2}' | base64 -d && echo
 ```
 
-* Creat service wordpress for testing
+* Create service wordpress for testing
 
 Modify the volume name of podpreset:
 ```
