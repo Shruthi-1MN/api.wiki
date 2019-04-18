@@ -6,7 +6,7 @@ All the installation work is tested on `Ubuntu 16.04`, please make sure you have
 
 Install following packages:
 ```bash
-apt-get install -y git curl wget libltdl7 libseccomp2 libffi-dev
+apt-get update && apt-get install -y git make curl wget libltdl7 libseccomp2 libffi-dev
 ```
 * docker
 
@@ -22,15 +22,15 @@ chmod +x /usr/local/bin/docker-compose
 ```
 * golang
 
-Check golang version information (v1.11.x):
+Check golang version information (v1.12.x):
 ```bash
 root@proxy:~# go version
-go version go1.11.2 linux/amd64
+go version go1.12.1 linux/amd64
 ```
 You can install golang by executing commands below:
 ```bash
-wget https://storage.googleapis.com/golang/go1.11.2.linux-amd64.tar.gz
-tar -C /usr/local -xzf go1.11.2.linux-amd64.tar.gz
+wget https://storage.googleapis.com/golang/go1.12.1.linux-amd64.tar.gz
+tar -C /usr/local -xzf go1.12.1.linux-amd64.tar.gz
 echo 'export PATH=$PATH:/usr/local/go/bin' >> /etc/profile
 echo 'export GOPATH=$HOME/gopath' >> /etc/profile
 source /etc/profile
