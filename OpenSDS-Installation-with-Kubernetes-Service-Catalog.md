@@ -25,7 +25,7 @@ dpkg -i docker-ce_18.06.1~ce~3-0~ubuntu_amd64.deb
 	git checkout v1.13.0
 	make
 	echo alias kubectl='$HOME/kubernetes/cluster/kubectl.sh' >> /etc/profile
-	AUTHORIZATION_MODE=Node,RBAC hack/local-up-cluster.sh -O
+	ENABLE_DAEMON=true ALLOW_PRIVILEGED=true FEATURE_GATES="VolumeSnapshotDataSource=true" RUNTIME_CONFIG="settings.k8s.io/v1alpha1=true" LOG_LEVEL=5 hack/local-up-cluster.sh -O
 	```
 
 ### Install helm (from scipt)
@@ -35,7 +35,7 @@ curl https://raw.githubusercontent.com/kubernetes/helm/master/scripts/get > get_
 chmod 700 get_helm.sh
 ./get_helm.sh
 helm init
-kubectl.sh get po -n kube-system (check if the till-deploy pod is running)
+kubectl get po -n kube-system (check if the till-deploy pod is running)
 ```
 
 ## Service Catalog Setup
