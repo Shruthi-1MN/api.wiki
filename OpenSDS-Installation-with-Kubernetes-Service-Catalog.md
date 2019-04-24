@@ -10,7 +10,7 @@ Please NOTICE that the installation tutorial is tested on Ubuntu 16.04, and we S
 apt-get update && apt-get install -y gcc make libc6-dev
 ```
 
-### Install Go (Version 1.12.1)
+### Install Go (v1.12.1)
 ```bash
 wget https://storage.googleapis.com/golang/go1.12.1.linux-amd64.tar.gz
 tar -C /usr/local -zxvf go1.12.1.linux-amd64.tar.gz   
