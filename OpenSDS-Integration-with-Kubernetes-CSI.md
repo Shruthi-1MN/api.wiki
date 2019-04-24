@@ -1,15 +1,14 @@
 ## Prerequisite ##
 
 ### Ubuntu
-* version information
-
-	```
-	root@proxy:~# cat /etc/issue
-	Ubuntu 16.04.2 LTS \n \l
-	```
+version information:
+```bash
+root@proxy:~# cat /etc/issue
+Ubuntu 16.04.2 LTS \n \l
+```
 
 ### Environment packages
-```
+```bash
 apt-get update && apt-get install -y gcc make libc6-dev
 ```
 
@@ -23,36 +22,34 @@ source /etc/profile
 ```
 
 ### Docker
-* version information
+version information:
+```bash
+root@ubuntu:~# docker version
+Client:
+ Version:           18.06.1-ce
+ API version:       1.38
+ Go version:        go1.10.3
+ Git commit:        e68fc7a
+ Built:             Tue Aug 21 17:24:56 2018
+ OS/Arch:           linux/amd64
+ Experimental:      false
 
-	```
-	root@proxy:~# docker version
-	Client:
-         Version:      18.03.1-ce
-         API version:  1.37
-         Go version:   go1.9.5
-         Git commit:   9ee9f40
-         Built:        Thu Apr 26 07:17:20 2018
-         OS/Arch:      linux/amd64
-         Experimental: false
-         Orchestrator: swarm
+Server:
+ Engine:
+  Version:          18.06.1-ce
+  API version:      1.38 (minimum version 1.12)
+  Go version:       go1.10.3
+  Git commit:       e68fc7a
+  Built:            Tue Aug 21 17:23:21 2018
+  OS/Arch:          linux/amd64
+  Experimental:     false
+```
 
-        Server:
-         Engine:
-          Version:      18.03.1-ce
-          API version:  1.37 (minimum version 1.12)
-          Go version:   go1.9.5
-          Git commit:   9ee9f40
-          Built:        Thu Apr 26 07:15:30 2018
-          OS/Arch:      linux/amd64
-          Experimental: false
-	```
-
-	You can install docker using these commands below:
-	```bash
-	wget https://download.docker.com/linux/ubuntu/dists/xenial/pool/stable/amd64/docker-ce_18.06.1~ce~3-0~ubuntu_amd64.deb
-	dpkg -i docker-ce_18.06.1~ce~3-0~ubuntu_amd64.deb 
-	```
+You can install docker using these commands below:
+```bash
+wget https://download.docker.com/linux/ubuntu/dists/xenial/pool/stable/amd64/docker-ce_18.06.1~ce~3-0~ubuntu_amd64.deb
+dpkg -i docker-ce_18.06.1~ce~3-0~ubuntu_amd64.deb 
+```
 
 ### [Kubernetes](https://github.com/kubernetes/kubernetes) local cluster
 You can startup `v1.13.0` k8s local cluster by executing commands blow:
@@ -66,7 +63,7 @@ ENABLE_DAEMON=true ALLOW_PRIVILEGED=true FEATURE_GATES=VolumeSnapshotDataSource=
 ```
 
 ### [OpenSDS](https://github.com/opensds/opensds) local cluster
-* For testing purposes you can deploy OpenSDS refering to [OpenSDS Cluster Installation through Ansible](https://github.com/opensds/opensds/wiki/OpenSDS-Cluster-Installation-through-Ansible).
+For testing purposes you can deploy OpenSDS refering to [OpenSDS Cluster Installation through Ansible](https://github.com/opensds/opensds/wiki/OpenSDS-Cluster-Installation-through-Ansible).
 
 ## Testing steps
 
