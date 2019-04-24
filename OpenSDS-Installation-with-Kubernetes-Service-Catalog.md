@@ -7,8 +7,18 @@ Please NOTICE that the installation tutorial is tested on Ubuntu 16.04, and we S
 
 ### Install some package dependencies
 ```
-apt-get update && apt-get install -y gcc make libc-dev
+apt-get update && apt-get install -y gcc make libc6-dev
 ```
+
+### Install Go (Version 1.12.1)
+```bash
+wget https://storage.googleapis.com/golang/go1.12.1.linux-amd64.tar.gz
+tar -C /usr/local -zxvf go1.12.1.linux-amd64.tar.gz   
+echo 'export PATH=$PATH:/usr/local/go/bin' >> /etc/profile  
+echo 'export GOPATH=$HOME/gopath' >> /etc/profile  
+source /etc/profile
+```
+
 ### Install docker
 ```bash
 wget https://download.docker.com/linux/ubuntu/dists/xenial/pool/stable/amd64/docker-ce_18.06.1~ce~3-0~ubuntu_amd64.deb
@@ -16,26 +26,23 @@ dpkg -i docker-ce_18.06.1~ce~3-0~ubuntu_amd64.deb
 ```
 
 ### [kubernetes](https://github.com/kubernetes/kubernetes) local cluster
-* You can startup `v1.13.0` k8s local cluster by executing commands blow, etcd version 3.2.24 or greater required:
+You can startup `v1.13.0` k8s local cluster by executing commands blow:
+```bash
+cd $HOME && git clone https://github.com/kubernetes/kubernetes.git
+cd $HOME/kubernetes && git checkout v1.13.0
+make
+echo alias kubectl='$HOME/kubernetes/cluster/kubectl.sh' >> /etc/profile
+hack/install-etcd.sh
+ENABLE_DAEMON=true ALLOW_PRIVILEGED=true RUNTIME_CONFIG="settings.k8s.io/v1alpha1=true" LOG_LEVEL=5 hack/local-up-cluster.sh -O
+```
 
-	```
-	cd $HOME
-	git clone https://github.com/kubernetes/kubernetes.git
-	cd $HOME/kubernetes
-	git checkout v1.13.0
-	make
-	echo alias kubectl='$HOME/kubernetes/cluster/kubectl.sh' >> /etc/profile
-	ENABLE_DAEMON=true ALLOW_PRIVILEGED=true FEATURE_GATES="VolumeSnapshotDataSource=true" RUNTIME_CONFIG="settings.k8s.io/v1alpha1=true" LOG_LEVEL=5 hack/local-up-cluster.sh -O
-	```
-
-### Install helm (from scipt)
+### Install helm (from script)
 To avoid some errors, please make sure your helm version is more than v2.7.0:
 ```
 curl https://raw.githubusercontent.com/kubernetes/helm/master/scripts/get > get_helm.sh
-chmod 700 get_helm.sh
-./get_helm.sh
+chmod +x get_helm.sh && ./get_helm.sh
 helm init
-kubectl get po -n kube-system (check if the till-deploy pod is running)
+kubectl get po -n kube-system # check if the till-deploy pod is running
 ```
 
 ## Service Catalog Setup
