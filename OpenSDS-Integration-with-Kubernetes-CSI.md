@@ -44,7 +44,7 @@
 	git checkout v1.13.0
 	make
 	echo alias kubectl='$HOME/kubernetes/cluster/kubectl.sh' >> /etc/profile
-	ALLOW_PRIVILEGED=true FEATURE_GATES=CSIPersistentVolume=true,MountPropagation=true,VolumeSnapshotDataSource=true,KubeletPluginsWatcher=true RUNTIME_CONFIG="storage.k8s.io/v1alpha1=true" LOG_LEVEL=5 hack/local-up-cluster.sh
+	ENABLE_DAEMON=true ALLOW_PRIVILEGED=true FEATURE_GATES=VolumeSnapshotDataSource=true RUNTIME_CONFIG="storage.k8s.io/v1alpha1=true" LOG_LEVEL=5 hack/local-up-cluster.sh -O
 	```
 
 ### [opensds](https://github.com/opensds/opensds) local cluster
