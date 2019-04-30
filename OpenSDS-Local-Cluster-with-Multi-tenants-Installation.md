@@ -40,7 +40,7 @@ It will take a 10~15 minutes depending on the speed of your internet connection.
 ### Dashboard
 
 ```
-docker run -d --net=host --name opensds-dashborad opensdsio/dashboard:latest
+docker run -d --net=host --name opensds-dashboard opensdsio/dashboard:latest
 ```
 
 ## Testing
