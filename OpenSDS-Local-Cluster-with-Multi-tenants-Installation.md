@@ -106,7 +106,7 @@ docker-compose down
 ```
 ### Dashboard
 ```
-docker stop opensds-dashborad
-docker rm opensds-dashborad
+docker stop opensds-dashboard
+docker rm opensds-dashboard
 ```
 Hope you could enjoy it, and more suggestions are welcomed!
