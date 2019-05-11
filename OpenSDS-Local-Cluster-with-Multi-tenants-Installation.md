@@ -11,9 +11,9 @@ Before you start, please make sure you have all stuffs below ready:
 There are three project providing to user: OpenSDS(Hotpot), Multi-Cloud, Dashboard.
 ### OpenSDS (Hotpot)
 #### Bootstrap
-Firstly, you need to download [bootstrap](https://github.com/opensds/opensds/blob/master/script/devsds/bootstrap.sh) script and run it locally with root access.
+Firstly, you need to download [bootstrap](https://github.com/opensds/opensds/blob/master/install/devsds/bootstrap.sh) script and run it locally with root access.
 ```shell
-curl -sSL https://raw.githubusercontent.com/opensds/opensds/master/script/devsds/bootstrap.sh | sudo bash
+curl -sSL https://raw.githubusercontent.com/opensds/opensds/master/install/devsds/bootstrap.sh | sudo bash
 ```
 If there is no error report, you'll have all dependency packages installed.
 
@@ -21,13 +21,13 @@ If there is no error report, you'll have all dependency packages installed.
 Because the default authentication strategy is `noauth`, so if you want to enable multi-tenants feature or want to use Dashboard, please set the field `OPENSDS_AUTH_STRATEGY=keystone` in local.conf file:
 ```shell
 cd $GOPATH/src/github.com/opensds/opensds
-vim script/devsds/local.conf
+vim install/devsds/local.conf
 ```
 
 #### Run all services in one command!
 Don't be surprised, you could do it in one command:
 ```
-cd $GOPATH/src/github.com/opensds/opensds && script/devsds/install.sh
+cd $GOPATH/src/github.com/opensds/opensds && install/devsds/install.sh
 ```
 
 ### Multi-Cloud (Gelato)
