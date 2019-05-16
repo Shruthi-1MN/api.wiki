@@ -8,7 +8,7 @@ Before you start, please make sure you have all stuffs below ready:
 - Some tools (`git`, `make` and `gcc`) prepared.
 
 ## Step by Step Installation
-There are three project providing to user: OpenSDS(Hotpot), Multi-Cloud, Dashboard.
+There are three project providing to user: OpenSDS(Hotpot), Multi-Cloud(Gelato), Dashboard.
 ### OpenSDS (Hotpot)
 #### Bootstrap
 Firstly, you need to download [bootstrap](https://github.com/opensds/opensds/blob/master/install/devsds/bootstrap.sh) script and run it locally with root access.
@@ -29,6 +29,21 @@ Don't be surprised, you could do it in one command:
 ```
 cd $GOPATH/src/github.com/opensds/opensds && install/devsds/install.sh
 ```
+If everything goes well, you will get some connection messages at console output:
+```shell
+Execute commands blow to set up ENVs which are needed by OpenSDS CLI:
+------------------------------------------------------------------
+export OPENSDS_AUTH_STRATEGY=keystone
+export OPENSDS_ENDPOINT=http://localhost:50040
+export OS_AUTH_URL=http://10.10.3.150/identity
+export OS_USERNAME=admin
+export OS_PASSWORD=opensds@123
+export OS_TENANT_NAME=admin
+export OS_PROJECT_NAME=admin
+export OS_USER_DOMAIN_ID=default
+------------------------------------------------------------------
+Enjoy it !!
+```
 
 ### Multi-Cloud (Gelato)
 Run command blow to bootstrap multi-cloud.
@@ -40,12 +55,13 @@ It will take a 10~15 minutes depending on the speed of your internet connection.
 ### Dashboard
 
 ```
-docker run -d --net=host --name opensds-dashboard opensdsio/dashboard:latest
+export HOST_IP={ your_host_ip }
+docker run -d --net=host --name opensds-dashboard -e OPENSDS_AUTH_URL=http://$HOST_IP/identity -e OPENSDS_HOTPOT_URL=http://$HOST_IP:50040 -e OPENSDS_GELATO_URL=http://$HOST_IP:8089 opensdsio/dashboard:latest
 ```
 
 ## Testing
 ### Testing local cluster using dashboard.
-Open your browser and input dashboard URL: http://hostIP:8088 to enter OpenSDS dashboard. Following is the initial account for administrator user:
+Open your browser and input dashboard URL: http://$HOST_IP:8088 to enter OpenSDS dashboard. Following is the initial account for administrator user:
 ```
 Username: admin
 Password: opensds@123
@@ -66,11 +82,14 @@ export OPENSDS_AUTH_STRATEGY=noauth # Set the value to keystone for multi-tenant
 If you choose keystone for authentication strategy, you need to execute different commands for logging in as different roles:
 * For admin role
 ```shell
-source /opt/stack/devstack/openrc admin admin
-```
-* For user role
-```shell
-source /opt/stack/devstack/openrc
+export OPENSDS_AUTH_STRATEGY=keystone
+export OPENSDS_ENDPOINT=http://localhost:50040
+export OS_AUTH_URL=http://$HOST_IP/identity
+export OS_USERNAME=admin
+export OS_PASSWORD=opensds@123
+export OS_TENANT_NAME=admin
+export OS_PROJECT_NAME=admin
+export OS_USER_DOMAIN_ID=default
 ```
 
 #### Create a volume.
@@ -109,4 +128,5 @@ docker-compose down
 docker stop opensds-dashboard
 docker rm opensds-dashboard
 ```
+
 Hope you could enjoy it, and more suggestions are welcomed!
