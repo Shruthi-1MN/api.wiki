@@ -1,21 +1,22 @@
-Here is a tutorial guiding users and new contributors to get familiar with [OpenSDS](https://github.com/opensds/opensds) by installing a simple local cluster and managing lvm device. You can also use the ansible script to install automatically. See detail in [OpenSDS Local Cluster Installation through ansible](https://github.com/opensds/opensds/wiki/OpenSDS-Cluster-Installation-through-Ansible).
+Here is a tutorial guiding users and new contributors to get familiar with [OpenSDS](https://github.com/opensds/opensds) by installing a simple local cluster and managing lvm device. You can also use the ansible script to install automatically. See details in [OpenSDS Local Cluster Installation through ansible](https://github.com/opensds/opensds/wiki/OpenSDS-Cluster-Installation-through-Ansible).
 
 ## Prepare
-Before you start, please make sure you have all stuffs below ready:
+Before you start, please make sure you have all the following:
 - Ubuntu environment (suggest v16.04+).
 - More than 30GB remaining disk.
 - Make sure have access to the Internet.
 - Some tools (`git`, `make` and `gcc`) prepared.
 
 ## Step by Step Installation
-There are three project providing to user: OpenSDS(Hotpot), Multi-Cloud(Gelato), Dashboard.
+There are three projects provided to user: OpenSDS(Hotpot), Multi-Cloud(Gelato), Dashboard.
+
 ### OpenSDS (Hotpot)
 #### Bootstrap
-Firstly, you need to download [bootstrap](https://github.com/opensds/opensds/blob/master/install/devsds/bootstrap.sh) script and run it locally with root access.
+First you need to download [bootstrap](https://github.com/opensds/opensds/blob/master/install/devsds/bootstrap.sh) script and run it locally with root access.
 ```shell
 curl -sSL https://raw.githubusercontent.com/opensds/opensds/master/install/devsds/bootstrap.sh | sudo bash
 ```
-If there is no error report, you'll have all dependency packages installed.
+If there is no error reported, you have all dependency packages installed.
 
 #### Authentication configuration
 Because the default authentication strategy is `noauth`, so if you want to enable multi-tenants feature or want to use Dashboard, please set the field `OPENSDS_AUTH_STRATEGY=keystone` in local.conf file:
@@ -29,7 +30,7 @@ Don't be surprised, you could do it in one command:
 ```
 cd $GOPATH/src/github.com/opensds/opensds && install/devsds/install.sh
 ```
-If everything goes well, you will get some connection messages at console output:
+If everything goes well, you will get some connection messages at the console output:
 ```shell
 Execute commands blow to set up ENVs which are needed by OpenSDS CLI:
 ------------------------------------------------------------------
@@ -46,11 +47,11 @@ Enjoy it !!
 ```
 
 ### Multi-Cloud (Gelato)
-Run command blow to bootstrap multi-cloud.
+Run command below to bootstrap multi-cloud.
 ```shell
 curl -sSL https://raw.githubusercontent.com/opensds/multi-cloud/master/script/bootstrap.sh | sudo bash
 ```
-It will take a 10~15 minutes depending on the speed of your internet connection. After this docker and docker-compose which is needed by multi-cloud will be installed, and multi-cloud service will be started up too. If  OPENSDS_AUTH_STRATEGY was set as `keystone`, the script will create user,service, endpoint in keystone for multi-cloud automatically.
+It will take a 10~15 minutes depending on the speed of your internet connection. After this docker and docker-compose which is needed by multi-cloud will be installed, and multi-cloud service will be started up too. If  OPENSDS_AUTH_STRATEGY was set as `keystone`, the script will create user, service, endpoint in keystone for multi-cloud automatically.
 
 ### Dashboard
 
@@ -60,20 +61,21 @@ docker run -d --net=host --name opensds-dashboard -e OPENSDS_AUTH_URL=http://$HO
 ```
 
 ## Testing
-### Testing local cluster using dashboard.
-Open your browser and input dashboard URL: http://$HOST_IP:8088 to enter OpenSDS dashboard. Following is the initial account for administrator user:
+### Testing local cluster using dashboard
+Open your browser and input dashboard URL: http://$HOST_IP:8088 to enter OpenSDS dashboard. The following is the initial account for administrator user:
 ```
 Username: admin
 Password: opensds@123
 ```
 ### Testing OpenSDS(Hotpot) using CLI.
 We have provided CLI for OpenSDS(HotPot), if you simply want to testing OpenSDS(Hotpot), and do not want to deploy dashboard, CLI is a good choice.
-#### Config osdsctl tool.
+
+#### Config osdsctl tool
 ```shell
 sudo cp $GOPATH/src/github.com/opensds/opensds/build/out/bin/osdsctl /usr/local/bin
 ```
 
-#### Set some environment variables.
+#### Set some environment variables
 ```shell
 export OPENSDS_ENDPOINT=http://127.0.0.1:50040
 export OPENSDS_AUTH_STRATEGY=noauth # Set the value to keystone for multi-tenants.
@@ -92,24 +94,24 @@ export OS_PROJECT_NAME=admin
 export OS_USER_DOMAIN_ID=default
 ```
 
-#### Create a volume.
+#### Create a volume
 ```
 osdsctl volume create 1 --name=test-001
 ```
 
-#### List all volumes.
+#### List all volumes
 ```
 osdsctl volume list
 ```
 
-#### Delete the volume.
+#### Delete the volume
 ```
 osdsctl volume delete <your_volume_id>
 ```
 
 ## Uninstall the local cluster
 ### OpenSDS(Hotpot)
-It's also cool to uninstall the cluster in one command:
+It's also nice to uninstall the cluster with one command:
 ```
 cd $GOPATH/src/github.com/opensds/opensds && script/devsds/uninstall.sh
 ```
@@ -129,4 +131,4 @@ docker stop opensds-dashboard
 docker rm opensds-dashboard
 ```
 
-Hope you could enjoy it, and more suggestions are welcomed!
+Hope you enjoyed it! Any suggestions are welcome.
