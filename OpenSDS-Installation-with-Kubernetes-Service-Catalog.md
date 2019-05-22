@@ -104,9 +104,9 @@ For testing purposes you can deploy OpenSDS local cluster referring to the [Open
 ### Service broker
 Firstly, please modify the endpoint IP:
 ```
-wget https://github.com/opensds/opensds-installer/releases/download/v0.5.1/opensds-installer-v0.5.1.tar.gz
-tar zxvf opensds-installer-v0.5.1.tar.gz
-cd opensds-installer-v0.5.1/charts
+wget https://github.com/opensds/opensds-installer/releases/download/v0.5.2/opensds-installer-v0.5.2.tar.gz
+tar zxvf opensds-installer-v0.5.2.tar.gz
+cd opensds-installer-v0.5.2/charts
 vim servicebroker/values.yaml
 ```
 
@@ -136,7 +136,6 @@ kubectl get clusterservicebrokers,clusterserviceclasses,clusterserviceplans
 * Create service instance
 
 ```
-kubectl create ns opensds
 kubectl create -f examples/service-instance.yaml -n opensds
 kubectl get serviceinstances -n opensds -o yaml
 ```
