@@ -15,25 +15,27 @@ touch contrib/drivers/newdriver/driver.go
 ``` 
 * Develop some driver code like blow:
 ```golang
-//    Licensed under the Apache License, Version 2.0 (the "License"); you may
-//    not use this file except in compliance with the License. You may obtain
-//    a copy of the License at
+// Copyright (c) 2019 The OpenSDS Authors.
 //
-//         http://www.apache.org/licenses/LICENSE-2.0
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
 //
-//    Unless required by applicable law or agreed to in writing, software
-//    distributed under the License is distributed on an "AS IS" BASIS, WITHOUT
-//    WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the
-//    License for the specific language governing permissions and limitations
-//    under the License.
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
 
 package newdriver
 
 import (
-	"github.com/astaxie/beego/logs"
+	log "github.com/golang/glog"
 	. "github.com/opensds/opensds/contrib/drivers/utils/config"
-	pb "github.com/opensds/opensds/pkg/dock/proto"
 	. "github.com/opensds/opensds/pkg/model"
+	pb "github.com/opensds/opensds/pkg/model/proto"
 	"github.com/opensds/opensds/pkg/utils/config"
 )
 
@@ -75,7 +77,7 @@ func (d *Driver) Unset() error {
 }
 
 func (d *Driver) CreateVolume(opt *pb.CreateVolumeOpts) (*VolumeSpec, error) {
-	logs.Info("CreateVolume ...")
+	log.Info("CreateVolume ...")
 	// TODO: create a volume
 	return &VolumeSpec{
 		BaseModel: &BaseModel{
@@ -96,13 +98,13 @@ func (d *Driver) PullVolume(volIdentifier string) (*VolumeSpec, error) {
 }
 
 func (d *Driver) DeleteVolume(opt *pb.DeleteVolumeOpts) error {
-	logs.Info("DeleteVolume ...")
+	log.Info("DeleteVolume ...")
 	// TODO: delete a volume
 	return nil
 }
 
 func (d *Driver) ExtendVolume(opt *pb.ExtendVolumeOpts) (*VolumeSpec, error) {
-	logs.Info("ExtendVolume ...")
+	log.Info("ExtendVolume ...")
 	// TODO: extend a volume
 	return &VolumeSpec{
 		BaseModel: &BaseModel{
@@ -115,8 +117,8 @@ func (d *Driver) ExtendVolume(opt *pb.ExtendVolumeOpts) (*VolumeSpec, error) {
 	}, nil
 }
 
-func (d *Driver) InitializeConnection(opt *pb.CreateAttachmentOpts) (*ConnectionInfo, error) {
-	logs.Info("InitializeConnection ...")
+func (d *Driver) InitializeConnection(opt *pb.CreateVolumeAttachmentOpts) (*ConnectionInfo, error) {
+	log.Info("InitializeConnection ...")
 	// TODO: initialize a connection
 	return &ConnectionInfo{
 		DriverVolumeType: ISCSIProtocol,
@@ -124,14 +126,14 @@ func (d *Driver) InitializeConnection(opt *pb.CreateAttachmentOpts) (*Connection
 	}, nil
 }
 
-func (d *Driver) TerminateConnection(opt *pb.DeleteAttachmentOpts) error {
-	logs.Info("InitializeConnection ...")
+func (d *Driver) TerminateConnection(opt *pb.DeleteVolumeAttachmentOpts) error {
+	log.Info("InitializeConnection ...")
 	//TODO: terminate a connection
 	return nil
 }
 
 func (d *Driver) CreateSnapshot(opt *pb.CreateVolumeSnapshotOpts) (*VolumeSnapshotSpec, error) {
-	logs.Info("CreateSnapshot ...")
+	log.Info("CreateSnapshot ...")
 	// TODO: create a snapshot
 	return &VolumeSnapshotSpec{
 		BaseModel: &BaseModel{
@@ -149,13 +151,13 @@ func (d *Driver) PullSnapshot(snapIdentifier string) (*VolumeSnapshotSpec, error
 }
 
 func (d *Driver) DeleteSnapshot(opt *pb.DeleteVolumeSnapshotOpts) error {
-	logs.Info("DeleteSnapshot ...")
+	log.Info("DeleteSnapshot ...")
 	// TODO: delete snapshot
 	return nil
 }
 
 func (d *Driver) ListPools() ([]*StoragePoolSpec, error) {
-	logs.Info("ListPools ...")
+	log.Info("ListPools ...")
 	var pols []*StoragePoolSpec
 	// TODO: Get all pools from actual storage backend, and
 	// filter them by items that is configured in  /etc/opensds/driver/newdriver.yaml
@@ -164,37 +166,41 @@ func (d *Driver) ListPools() ([]*StoragePoolSpec, error) {
 
 // The interfaces blow are optional, so implement it or not depends on you.
 func (d *Driver) InitializeSnapshotConnection(opt *pb.CreateSnapshotAttachmentOpts) (*ConnectionInfo, error) {
-	return nil, &NotImplementError{S: "Method InitializeSnapshotConnection has not been implemented yet."}
+	return nil, &NotImplementError{S: "method InitializeSnapshotConnection has not been implemented yet."}
 }
 
 func (d *Driver) TerminateSnapshotConnection(opt *pb.DeleteSnapshotAttachmentOpts) error {
-	return &NotImplementError{S: "Method TerminateSnapshotConnection has not been implemented yet."}
+	return &NotImplementError{S: "method TerminateSnapshotConnection has not been implemented yet."}
 }
 
 func (d *Driver) CreateVolumeGroup(
 	opt *pb.CreateVolumeGroupOpts,
 	vg *VolumeGroupSpec) (*VolumeGroupSpec, error) {
-	return nil, &NotImplementError{S: "Method CreateVolumeGroup has not been implemented yet."}
+	return nil, &NotImplementError{S: "method CreateVolumeGroup has not been implemented yet."}
 }
+
 func (d *Driver) UpdateVolumeGroup(
 	opt *pb.UpdateVolumeGroupOpts,
 	vg *VolumeGroupSpec,
 	addVolumesRef []*VolumeSpec,
 	removeVolumesRef []*VolumeSpec) (*VolumeGroupSpec, []*VolumeSpec, []*VolumeSpec, error) {
-	return nil, nil, nil, &NotImplementError{"Method UpdateVolumeGroup has not been implemented yet"}
+	return nil, nil, nil, &NotImplementError{S: "method UpdateVolumeGroup has not been implemented yet."}
 }
+
 func (d *Driver) DeleteVolumeGroup(
 	opt *pb.DeleteVolumeGroupOpts,
 	vg *VolumeGroupSpec,
 	volumes []*VolumeSpec) (*VolumeGroupSpec, []*VolumeSpec, error) {
-	return nil, nil, &NotImplementError{S: "Method DeleteVolumeGroup has not been implemented yet."}
+	return nil, nil, &NotImplementError{S: "method DeleteVolumeGroup has not been implemented yet."}
 }
-
-
 ```
 
 * Add some code in ```contrib/drivers/driver.go```, so `osdsdock` can find your driver.
 ```golang
+import (
+	"github.com/opensds/opensds/contrib/drivers/newdriver"
+)
+
 // Init
 func Init(resourceType string) VolumeDriver {
 	var d VolumeDriver
@@ -213,6 +219,9 @@ func Init(resourceType string) VolumeDriver {
 		break
 	case config.HuaweiFusionStorageDriverType:
 		d = &fusionstorage.Driver{}
+	case config.HpeNimbleDriverType:
+		d = &nimble.Driver{}
+		break
 	// the new dirver is here
 	case "new_driver":
 		d = &newdriver.Driver{}
@@ -238,6 +247,8 @@ func Clean(d VolumeDriver) VolumeDriver {
 		break
 	case *fusionstorage.Driver:
 		break
+	case *nimble.Driver:
+		break
 	// new driver clean up operation
 	case *newdriver.Driver:
 		break
@@ -249,11 +260,10 @@ func Clean(d VolumeDriver) VolumeDriver {
 
 	return d
 }
-
 ```
 
 * Add global configuration structure in ```./pkg/utils/config/config_define.go```
-```
+```golang
 type Backends struct {
 	Ceph                BackendProperties `conf:"ceph"`
 	Cinder              BackendProperties `conf:"cinder"`
@@ -261,22 +271,39 @@ type Backends struct {
 	LVM                 BackendProperties `conf:"lvm"`
 	HuaweiDorado        BackendProperties `conf:"huawei_dorado"`
 	HuaweiFusionStorage BackendProperties `conf:"huawei_fusionstorage"`
+	HpeNimble           BackendProperties `conf:"hpe_nimble"`
+	NFS                 BackendProperties `conf:"nfs"`
 	// new driver global configuration is here
-	NewDriver           BackendProperties `conf:"new_driver"`
+	NewDriver BackendProperties `conf:"new_driver"`
 }
 ```
 
 * Build the OpenSDS binary files, the output files are in the ```./build/out/bin```
 ``` shell
-root@ecs-74b4-0001:~/gopath/src/github.com/opensds/opensds# make
+root@ubuntu:~/gopath/src/github.com/opensds/opensds# make
 mkdir -p /root/gopath/src/github.com/opensds/opensds/build/out
-go build -o /root/gopath/src/github.com/opensds/opensds/build/out/bin/osdsdock github.com/opensds/opensds/cmd/osdsdock
-go build -o /root/gopath/src/github.com/opensds/opensds/build/out/bin/osdslet github.com/opensds/opensds/cmd/osdslet
-go build -o /root/gopath/src/github.com/opensds/opensds/build/out/bin/osdsctl github.com/opensds/opensds/osdsctl
+go build -ldflags '-w -s' -o /root/gopath/src/github.com/opensds/opensds/build/out/bin/osdsdock github.com/opensds/opensds/cmd/osdsdock
+go build -ldflags '-w -s' -o /root/gopath/src/github.com/opensds/opensds/build/out/bin/osdslet github.com/opensds/opensds/cmd/osdslet
+go build -ldflags '-w -s' -o /root/gopath/src/github.com/opensds/opensds/build/out/bin/osdsapiserver github.com/opensds/opensds/cmd/osdsapiserver
+go build -ldflags '-w -s' -o /root/gopath/src/github.com/opensds/opensds/build/out/bin/osdsctl github.com/opensds/opensds/osdsctl
 ```
 
 * Edit the global configuration file to enable the 'new_driver' backend.
-```
+```conf
+[osdsapiserver]
+api_endpoint = 0.0.0.0:50040
+auth_strategy = noauth
+
+[osdslet]
+api_endpoint = 127.0.0.1:50049
+
+[osdsdock]
+api_endpoint = 127.0.0.1:50050
+# Choose the type of dock resource, only support 'provisioner' and 'attacher'.
+dock_type = provisioner
+# Specify which backends should be enabled, sample,ceph,cinder,lvm and so on.
+enabled_backends = new_driver
+
 # new driver section
 [new_driver]
 name = new_driver
@@ -284,21 +311,8 @@ description = New driver Test
 driver_name = new_driver
 config_path = /etc/opensds/driver/new_driver.yaml
 
-[osdslet]
-api_endpoint = 0.0.0.0:50040
-graceful = True
-log_file = /var/log/opensds/osdslet.log
-socket_order = inc
-auth_strategy = noauth
-
-[osdsdock]
-api_endpoint = 192.168.0.46:50050
-log_file = /var/log/opensds/osdsdock.log
-
-enabled_backends = new_driver
-
 [database]
-endpoint = 192.168.0.46:62379,192.168.0.46:62380
+endpoint = 127.0.0.1:2379,127.0.0.1:2380
 driver = etcd
 ```
 * Add the driver self-defined yaml files ````vim /etc/opensds/driver/new_driver.yaml``. Here is an referenced configuration file based on `driver.go`.
@@ -326,22 +340,23 @@ pool:
         latency: 3ms
 ```
 
-* Then start the OpenSDS services: osdsdock, osdslet. For debugging reason, you can start these services in terminal.
+* Then start the OpenSDS services: osdsdock, osdslet and osdsapiserver. For debugging reason, you can start these services in terminal.
 ```shell
-killall osdsdock osdslet
-./build/out/bin/osdsdock --logtostderr -v 8
-./build/out/bin/osdslet --logtostderr -v 8
+killall osdsdock osdslet osdsapiserver
+./build/out/bin/osdsdock --logtostderr -daemon -v 8
+./build/out/bin/osdslet --logtostderr -daemon -v 8
+./build/out/bin/osdsapiserver --logtostderr -daemon -v 8
 ```
 
 * Check if you driver is you already up.
-If you find a new dock named 'new_driver', congratulations your driver is started successfully.
+If you find a new dock named `new_driver`, congratulations your driver is deployed successfully.
 ```shell
 root@ecs-74b4-0001:~/gopath/src/github.com/opensds/opensds# ./build/out/bin/osdsctl dock list
 +--------------------------------------+------------+-----------------+--------------------+------------+
 | Id                                   | Name       | Description     | Endpoint           | DriverName |
 +--------------------------------------+------------+-----------------+--------------------+------------+
-| 7acbb377-9bb1-5688-8e8b-48bfa6e48703 | new_driver | New driver Test | 192.168.0.46:50050 | new_driver |
-| 54e901cf-5933-5b3c-9d58-d0da19c6cdd0 | lvm        | LVM Test        | 192.168.0.46:50050 | lvm        |
+| 7acbb377-9bb1-5688-8e8b-48bfa6e48703 | new_driver | New driver Test | 127.0.0.1:50050 | new_driver |
+| 54e901cf-5933-5b3c-9d58-d0da19c6cdd0 | lvm        | LVM Test        | 127.0.0.1:50050 | lvm        |
 +--------------------------------------+------------+-----------------+--------------------+------------+
 ```
 
