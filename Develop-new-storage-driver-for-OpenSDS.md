@@ -351,12 +351,11 @@ killall osdsdock osdslet osdsapiserver
 * Check if you driver is you already up.
 If you find a new dock named `new_driver`, congratulations your driver is deployed successfully.
 ```shell
-root@ecs-74b4-0001:~/gopath/src/github.com/opensds/opensds# ./build/out/bin/osdsctl dock list
+root@ubuntu:~/gopath/src/github.com/opensds/opensds# ./build/out/bin/osdsctl dock list
 +--------------------------------------+------------+-----------------+--------------------+------------+
 | Id                                   | Name       | Description     | Endpoint           | DriverName |
 +--------------------------------------+------------+-----------------+--------------------+------------+
 | 7acbb377-9bb1-5688-8e8b-48bfa6e48703 | new_driver | New driver Test | 127.0.0.1:50050 | new_driver |
-| 54e901cf-5933-5b3c-9d58-d0da19c6cdd0 | lvm        | LVM Test        | 127.0.0.1:50050 | lvm        |
 +--------------------------------------+------------+-----------------+--------------------+------------+
 ```
 
