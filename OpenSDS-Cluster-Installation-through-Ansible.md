@@ -39,9 +39,9 @@ source /etc/profile
 ### Download opensds-installer code
 ```bash
 git clone https://github.com/opensds/opensds-installer.git
-# Checkout the latest stable release. Current stable release: stable/bali
-git checkout stable/bali  
 cd opensds-installer/ansible
+# Checkout the latest stable release. Current stable release: stable/bali. If you want to get the master branch of all components, you can skip this step. (Attn: Master may not be stable or tested fully)
+git checkout stable/bali  
 ```
 
 ### Install ansible tool
