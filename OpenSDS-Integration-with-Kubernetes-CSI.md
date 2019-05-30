@@ -52,14 +52,14 @@ dpkg -i docker-ce_18.06.1~ce~3-0~ubuntu_amd64.deb
 ```
 
 ### [Kubernetes](https://github.com/kubernetes/kubernetes) local cluster
-You can startup `v1.13.0` k8s local cluster by executing commands blow:
+You can startup `v1.14.0` k8s local cluster by executing commands blow:
 ```bash
 cd $HOME && git clone https://github.com/kubernetes/kubernetes.git
-cd $HOME/kubernetes && git checkout v1.13.0
+cd $HOME/kubernetes && git checkout v1.14.0
 make
 echo alias kubectl='$HOME/kubernetes/cluster/kubectl.sh' >> /etc/profile
 hack/install-etcd.sh
-ENABLE_DAEMON=true ALLOW_PRIVILEGED=true FEATURE_GATES=CSIBlockVolume=true,VolumeSnapshotDataSource=true RUNTIME_CONFIG="storage.k8s.io/v1alpha1=true" LOG_LEVEL=5 hack/local-up-cluster.sh -O
+ENABLE_DAEMON=true ALLOW_PRIVILEGED=true FEATURE_GATES=VolumeSnapshotDataSource=true RUNTIME_CONFIG="storage.k8s.io/v1alpha1=true" LOG_LEVEL=5 hack/local-up-cluster.sh -O
 ```
 
 ### [OpenSDS](https://github.com/opensds/opensds) local cluster
@@ -79,7 +79,7 @@ For testing purposes you can deploy OpenSDS refering to [OpenSDS Cluster Install
 	kubectl create -f csi/examples/kubernetes/nginx.yaml
 	```
 
-	This example will mount a opensds volume into ```/var/lib/www/html```.
+	This example will mount a opensds volume into `/var/lib/www/html`.
 
 	You can use the following command to inspect into nginx container to verify it.
 
