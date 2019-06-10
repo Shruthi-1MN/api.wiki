@@ -6,7 +6,7 @@ All the installation work is tested on `Ubuntu 16.04`, please make sure you have
 
 Install following packages:
 ```bash
-apt-get update && apt-get install -y git make curl wget libltdl7 libseccomp2 libffi-dev
+apt-get update && apt-get install -y git make curl wget libltdl7 libseccomp2 libffi-dev gawk
 ```
 * docker
 
@@ -74,7 +74,7 @@ nbp_plugin_type: hotpot_only
 ##### LVM
 If `lvm` is chosen as storage backend, modify `group_vars/osdsdock.yml`:
 ```yaml
-enabled_backend: lvm 
+enabled_backends: lvm
 ```
 
 Modify ```group_vars/lvm/lvm.yaml```, change `tgtBindIp` to your real host ip if needed:
@@ -85,7 +85,7 @@ tgtBindIp: 127.0.0.1
 ##### Ceph
 If `ceph` is chosen as storage backend, modify `group_vars/osdsdock.yml`:
 ```yaml
-enabled_backend: ceph # Change it according to the chosen backend. Supported backends include 'lvm', 'ceph', and 'cinder'.
+enabled_backends: ceph # Change it according to the chosen backend. Supported backends include 'lvm', 'ceph', and 'cinder'.
 ```
 
 Configure ```group_vars/ceph/all.yml``` with an example below:
@@ -97,7 +97,7 @@ public_network: "192.168.3.0/24" # Run 'ip -4 address' to check the ip address
 cluster_network: "{{ public_network }}"
 monitor_interface: eth1 # Change to the network interface on the target machine
 devices: # For ceph devices, append ONE or MULTIPLE devices like the example below:
-  - '/dev/sda' # Ensure this device exists and available if ceph is chosen
+  #- '/dev/sda' # Ensure this device exists and available if ceph is chosen
   #- '/dev/sdb'  # Ensure this device exists and available if ceph is chosen
 osd_scenario: collocated
 ```
@@ -105,7 +105,7 @@ osd_scenario: collocated
 ##### Cinder
 If `cinder` is chosen as storage backend, modify `group_vars/osdsdock.yml`:
 ```yaml
-enabled_backend: cinder # Change it according to the chosen backend. Supported backends include 'lvm', 'ceph', and 'cinder'
+enabled_backends: cinder # Change it according to the chosen backend. Supported backends include 'lvm', 'ceph', and 'cinder'
 
 # Use block-box install cinder_standalone if true, see details in:
 use_cinder_standalone: true
@@ -137,16 +137,22 @@ ansible-playbook site.yml -i local.hosts -vvv
 Firstly configure opensds CLI tool:
 ```bash
 sudo cp /opt/opensds-hotpot-linux-amd64/bin/osdsctl /usr/local/bin/
+
 export OPENSDS_ENDPOINT=http://{your_real_host_ip}:50040
 export OPENSDS_AUTH_STRATEGY=keystone
-source /opt/stack/devstack/openrc admin admin
+export OS_AUTH_URL=http://{your_real_host_ip}/identity
+export OS_USERNAME=admin
+export OS_PASSWORD=opensds@123
+export OS_TENANT_NAME=admin
+export OS_PROJECT_NAME=admin
+export OS_USER_DOMAIN_ID=default
 
 osdsctl pool list # Check if the pool resource is available
 ```
 
 Then create a default profile:
 ```
-osdsctl profile create '{"name": "default", "description": "default policy"}'
+osdsctl profile create '{"name": "default", "description": "default policy", "storageType": "block"}'
 ```
 
 Create a volume:
