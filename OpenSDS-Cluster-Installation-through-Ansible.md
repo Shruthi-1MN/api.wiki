@@ -52,7 +52,7 @@ chmod +x ./install_ansible.sh && ./install_ansible.sh
 ansible --version # Ansible version 2.4.x is required.
 ```
 
-### Configure opensds cluster variables:
+### Configure opensds install variables:
 ##### System environment:
 Firstly you need to modify `host_ip` in `group_vars/common.yml`, and you can specify which project (hotpot or gelato) to be deployed:
 ```yaml
@@ -113,6 +113,18 @@ use_cinder_standalone: true
 
 Configure the auth and pool options to access cinder in `group_vars/cinder/cinder.yaml`. Do not need to make additional configure changes if using cinder standalone.
 
+##### How to enable Telemetry installation
+Update the file : ansible/group_vars/telemetry.yml for install_telemetry_tools
+```bash
+# Do you need to install telemetry tools?
+install_telemetry_tools: true
+```
+##### How to enable Orchestration installation
+Update the file : ansible/group_vars/orchestration.yml for enable_orchestration
+```bash
+# Install Orchestration Manager (true/false)
+enable_orchestration: true
+```
 ### Set `HOST_IP` environment variable
 The `HOST_IP` environment variable has to be set to your local machine IP address
 ```bash
