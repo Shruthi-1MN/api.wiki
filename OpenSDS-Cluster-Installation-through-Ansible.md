@@ -2,7 +2,7 @@
 ### Pre-config (Ubuntu 16.04)
 All the installation work is tested on `Ubuntu 16.04`, please make sure you have installed the right one. Also `root` user is REQUIRED before the installation work starts.
 
-* packages
+* 1packages
 
 Install following packages:
 ```bash
@@ -13,7 +13,7 @@ apt-get update && apt-get install -y git make curl wget libltdl7 libseccomp2 lib
 Install docker:
 ```bash
 wget https://download.docker.com/linux/ubuntu/dists/xenial/pool/stable/amd64/docker-ce_18.06.1~ce~3-0~ubuntu_amd64.deb
-dpkg -i docker-ce_18.06.1~ce~3-0~ubuntu_amd64.deb 
+dpkg -i docker-ce_18.06.1~ce~3-0~ubuntu_amd64.deb
 ```
 Install docker-compose:
 ```bash
@@ -77,9 +77,10 @@ If `lvm` is chosen as storage backend, modify `group_vars/osdsdock.yml`:
 enabled_backends: lvm
 ```
 
-Modify ```group_vars/lvm/lvm.yaml```, change `tgtBindIp` to your real host ip if needed:
+##### NFS
+If `nfs` is chosen as storage backend, modify `group_vars/osdsdock.yml`, native nfs driver dependent on lvm:
 ```yaml
-tgtBindIp: 127.0.0.1 
+enabled_backends: lvm,nfs
 ```
 
 ##### Ceph
@@ -161,7 +162,7 @@ export OS_USER_DOMAIN_ID=default
 
 osdsctl pool list # Check if the pool resource is available
 ```
-
+#### Volume creation steps
 Then create a default profile:
 ```
 osdsctl profile create '{"name": "default", "description": "default policy", "storageType": "block"}'
@@ -182,6 +183,26 @@ Delete the volume:
 osdsctl volume delete <your_volume_id>
 ```
 
+#### Fileshare creation steps
+Create a default profiles
+```
+osdsctl profile create '{"name":"default_fileshare", "description":"default policy for fileshare", "storageType":"file"}'
+```
+
+Create a Fileshare
+```
+osdsctl fileshare create 1 -n "test_fileshare"
+```
+List all fileshare
+
+```
+osdsctl fileshare list
+```
+Delete the Fileshare
+```
+osdsctl fileshare delete <fileshare id>
+```
+
 ### OpenSDS UI
 OpenSDS UI dashboard is available at `http://{your_host_ip}:8088`, please login the dashboard using the default admin credentials: `admin/opensds@123`. Create `tenant`, `user`, and `profiles` as admin. Multi-Cloud service is also supported by dashboard.
 
@@ -193,6 +214,16 @@ Logout of the dashboard as admin and login the dashboard again as a non-admin us
 * Expand volume size
 * Create volume from snapshot
 * Create volume group
+
+#### FileShare service
+* Create fileshare
+* Set access permission on fileshare (ip based access permissions are allowed)
+* Create snapshot
+* Update fileshare name and description
+* Update snapshot name and description
+* Delete access
+* Delete fileshare
+* Delete snapshot
 
 #### Multi Cloud Service
 * Register object storage backend
