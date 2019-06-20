@@ -1,4 +1,4 @@
-Here is a tutorial guiding vendors and new contributors to get familiar with [OpenSDS](https://github.com/opensds/opensds) by demonstrating how to develop new storage driver.
+Here is a tutorial guiding vendors and new contributors to get familiar with [OpenSDS](https://github.com/opensds/opensds) by demonstrating how to develop new block storage driver.
 
 ### Create a new branch for driver
 Since all the new commit will be merged to the development branch firstly, so the new driver branch should be created tracking with the development branch.
@@ -15,7 +15,7 @@ touch contrib/drivers/newdriver/driver.go
 ``` 
 * Develop some driver code like blow:
 ```golang
-// Copyright (c) 2019 The OpenSDS Authors.
+// Copyright 2019 The OpenSDS Authors.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
